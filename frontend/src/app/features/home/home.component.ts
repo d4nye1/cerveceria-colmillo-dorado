@@ -18,13 +18,13 @@ export class HomeComponent implements OnInit {
   private readonly cartService = inject(CartService);
 
   readonly mediaAssets = {
-    logo: '/logo.png',
-    botellaCatalogo: '/botellaC.jpeg',
-    chichaTemporada: '/chicha.jpeg',
-    misionGuerrero: '/gerreroC.jpeg',
-    visionPresentacion: '/presentacionC.jpeg',
-    etiqueta: '/etiqueta.jpeg',
-    fondoVideo: '/video-1.mp4',
+    logo: 'logo.png',
+    botellaCatalogo: 'botellaC.jpeg',
+    chichaTemporada: 'chicha.jpeg',
+    misionGuerrero: 'gerreroC.jpeg',
+    visionPresentacion: 'presentacionC.jpeg',
+    etiqueta: 'etiqueta.jpeg',
+    fondoVideo: 'video-1.mp4',
   } as const;
 
   readonly officialLinks = {
@@ -89,7 +89,7 @@ export class HomeComponent implements OnInit {
       number: 'III',
       title: 'Alianzas y Ventas Mayoristas',
       detail:
-        'Pedido mínimo de 3 a 5 cajas de 24 botellas de 355 ml (o monto mínimo de $3,000 a $5,000 MXN), con precio mayorista de $35 a $50 MXN por botella según aplique IEPS e IVA. Atención directa por mensaje.',
+        'Compra mínima mayorista de $4,000 MXN (o pedido estándar de 3 a 5 cajas de 24 botellas de 355 ml), con precio mayorista. Atención directa por mensaje.',
     },
   ];
 

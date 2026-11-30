@@ -29,7 +29,7 @@ const FALLBACK_BEERS: Beer[] = [
     slug: 'chicha-ale-temporada',
     name: 'Chicha Ale (Temporada)',
     style: 'Experimental Beer · Maíz de Jora',
-    abv: 5.8,
+    abv: 10,
     ibu: null,
     volume_ml: 355,
     presentation: 'Botella 355 ml · Temporada',

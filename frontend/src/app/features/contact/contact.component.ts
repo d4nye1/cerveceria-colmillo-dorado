@@ -4,6 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
+interface FormSubmitResponse {
+  success?: string | boolean;
+  message?: string;
+}
+
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -88,25 +93,30 @@ export class ContactComponent implements OnDestroy {
 
     const endpoint = `https://formsubmit.co/ajax/${this.contactInfo.email}`;
     const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
       Accept: 'application/json',
     });
 
-    const payload = {
-      _subject: `[Colmillo Dorado] ${this.inquiryType} - ${cleanName}`,
-      _template: 'table',
-      _captcha: 'false',
-      Nombre: cleanName,
-      Contacto: cleanContact || 'No especificado',
-      Motivo: this.inquiryType,
-      Mensaje: cleanMsg,
-    };
+    const formData = new FormData();
+    formData.append('_subject', `[Colmillo Dorado] ${this.inquiryType} - ${cleanName}`);
+    formData.append('_template', 'table');
+    formData.append('_captcha', 'false');
+    formData.append('Nombre', cleanName);
+    formData.append('Contacto', cleanContact || 'No especificado');
+    formData.append('Motivo', this.inquiryType);
+    formData.append('Mensaje', cleanMsg);
 
-    this.http.post(endpoint, payload, { headers }).subscribe({
-      next: () => {
+    this.http.post<FormSubmitResponse>(endpoint, formData, { headers }).subscribe({
+      next: (res) => {
+        const failed = res?.success === false || res?.success === 'false';
         this.stopProgressTimer();
-        this.sendProgress.set(100);
 
+        if (failed) {
+          this.isSending.set(false);
+          this.sendError.set(true);
+          return;
+        }
+
+        this.sendProgress.set(100);
         setTimeout(() => {
           this.isSending.set(false);
           this.sentFeedback.set(true);

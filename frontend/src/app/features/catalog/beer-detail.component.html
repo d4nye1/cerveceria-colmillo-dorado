@@ -136,6 +136,18 @@
                   No disponible
                 }
               </button>
+
+              <button
+                type="button"
+                class="cd-btn cd-btn--sensory"
+                [class.is-open]="isSensoryOpen()"
+                [attr.aria-expanded]="isSensoryOpen()"
+                aria-controls="sensory-panel"
+                (click)="toggleSensoryPanel()"
+              >
+                {{ isSensoryOpen() ? 'Ocultar perfil sensorial ▲' : 'Perfil sensorial ▼' }}
+              </button>
+
               <a routerLink="/carrito" class="cd-btn cd-btn--secondary">Ir al carrito</a>
             </div>
           </div>
@@ -146,6 +158,100 @@
           </p>
         </div>
       </article>
+
+      <!-- PANEL DESPLEGABLE: SOLO SE MUESTRA SI EL USUARIO PULSA "PERFIL SENSORIAL" -->
+      @if (isSensoryOpen()) {
+        <section
+          id="sensory-panel"
+          class="cd-sensory"
+          aria-labelledby="sensory-heading"
+        >
+          <div class="cd-sensory__grid">
+            <!-- COLUMNA 1: PERFIL SENSORIAL INTERACTIVO -->
+            <div class="cd-sensory__box">
+              <p class="cd-sensory__kicker">Ficha de Cata · Calidad de Exportación</p>
+              <h2 id="sensory-heading" class="cd-sensory__title">Perfil Sensorial</h2>
+              <p class="cd-sensory__subtitle">
+                Selecciona cada parámetro para explorar su comportamiento en nariz y boca.
+              </p>
+
+              <div class="cd-sensory__bars" role="tablist" aria-label="Parámetros sensoriales">
+                @for (axis of sensoryAxes(); track axis.key; let i = $index) {
+                  <button
+                    type="button"
+                    role="tab"
+                    class="cd-axis-item"
+                    [class.is-active]="selectedAxisIndex() === i"
+                    [attr.aria-selected]="selectedAxisIndex() === i"
+                    (click)="selectAxis(i)"
+                  >
+                    <div class="cd-axis-item__head">
+                      <span class="cd-axis-item__label">{{ axis.label }}</span>
+                      <span class="cd-axis-item__val">{{ axis.levelLabel }}</span>
+                    </div>
+                    <div class="cd-axis-item__track" aria-hidden="true">
+                      <div class="cd-axis-item__fill" [style.width.%]="axis.value"></div>
+                    </div>
+                  </button>
+                }
+              </div>
+
+              @if (activeSensoryAxis(); as activeAxis) {
+                <div class="cd-sensory__callout" role="tabpanel" aria-live="polite">
+                  <strong>{{ activeAxis.label }}:</strong>
+                  <span>{{ activeAxis.detail }}</span>
+                </div>
+              }
+            </div>
+
+            <!-- COLUMNA 2: RITUAL DE SERVICIO Y MARIDAJE MEXICANO -->
+            <div class="cd-sensory__box">
+              <p class="cd-sensory__kicker">Guía de Servicio</p>
+              <h2 class="cd-sensory__title">Ritual y Maridaje Mexicano</h2>
+
+              <dl class="cd-ritual-specs">
+                <div>
+                  <dt>Temperatura ideal</dt>
+                  <dd>{{ servingRitual().temperature }}</dd>
+                </div>
+                <div>
+                  <dt>Cristalería</dt>
+                  <dd>{{ servingRitual().glassware }}</dd>
+                </div>
+              </dl>
+
+              <p class="cd-ritual-tip">
+                <strong>Servido recomendado:</strong> {{ servingRitual().pourTip }}
+              </p>
+
+              <div class="cd-pairing">
+                <p class="cd-pairing__label">Selecciona un maridaje recomendado:</p>
+                <div class="cd-pairing__chips" role="tablist" aria-label="Maridajes recomendados">
+                  @for (pair of servingRitual().pairings; track pair.dish; let j = $index) {
+                    <button
+                      type="button"
+                      role="tab"
+                      class="cd-pairing__chip"
+                      [class.is-active]="selectedPairingIndex() === j"
+                      [attr.aria-selected]="selectedPairingIndex() === j"
+                      (click)="selectPairing(j)"
+                    >
+                      {{ pair.dish }}
+                    </button>
+                  }
+                </div>
+
+                @if (activePairing(); as currentPair) {
+                  <div class="cd-sensory__callout" role="tabpanel" aria-live="polite">
+                    <strong>{{ currentPair.dish }}:</strong>
+                    <span>{{ currentPair.reason }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      }
     }
   </div>
 </section>

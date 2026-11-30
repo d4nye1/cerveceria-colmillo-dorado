@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-contact',
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
+  private readonly http = inject(HttpClient);
+
   readonly contactInfo = {
     brand: 'Cervecería Colmillo Dorado',
     slogan: 'El precio de ser leyenda.',
@@ -28,10 +31,51 @@ export class ContactComponent {
   email = '';
   inquiryType = 'Pedido directo';
   message = '';
+
+  readonly isSending = signal(false);
   readonly sentFeedback = signal(false);
+  readonly sendError = signal(false);
 
   onSubmit(): void {
-    if (!this.name.trim() || !this.message.trim()) return;
-    this.sentFeedback.set(true);
+    const cleanName = this.name.trim();
+    const cleanContact = this.email.trim();
+    const cleanMsg = this.message.trim();
+
+    if (!cleanName || !cleanMsg || this.isSending()) return;
+
+    this.isSending.set(true);
+    this.sentFeedback.set(false);
+    this.sendError.set(false);
+
+    const endpoint = `https://formsubmit.co/ajax/${this.contactInfo.email}`;
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    });
+
+    const payload = {
+      _subject: `[Colmillo Dorado] ${this.inquiryType} - ${cleanName}`,
+      _template: 'table',
+      _captcha: 'false',
+      Nombre: cleanName,
+      Contacto: cleanContact || 'No especificado',
+      Motivo: this.inquiryType,
+      Mensaje: cleanMsg,
+    };
+
+    this.http.post(endpoint, payload, { headers }).subscribe({
+      next: () => {
+        this.isSending.set(false);
+        this.sentFeedback.set(true);
+        this.name = '';
+        this.email = '';
+        this.inquiryType = 'Pedido directo';
+        this.message = '';
+      },
+      error: () => {
+        this.isSending.set(false);
+        this.sendError.set(true);
+      },
+    });
   }
 }

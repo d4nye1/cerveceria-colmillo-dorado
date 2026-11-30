@@ -4,18 +4,18 @@
       <p class="cd-catalog__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
       <h1 id="catalog-heading" class="cd-catalog__title">Catálogo de Cervezas</h1>
       <p class="cd-catalog__subtitle">
-        Explora nuestra selección artesanal mexicana. Revisa estilo, graduación, presentación y
-        disponibilidad antes de consultar la ficha completa o agregar al carrito.
+        Explora nuestra selección artesanal mexicana. Revisa estilo, graduación alcohólica,
+        presentación y disponibilidad antes de consultar su ficha o agregarla a tu pedido.
       </p>
       <p class="cd-catalog__notice" role="note">
-        Los datos de catálogo aún no confirmados oficialmente se muestran como
-        <strong>[PENDIENTE DE DEFINIR]</strong> o <strong>[PRODUCTO DE EJEMPLO]</strong>.
+        Venta exclusiva para mayores de <strong>18 años</strong> en México. Consumo responsable;
+        evita el exceso.
       </p>
     </header>
 
     @if (isLoading()) {
       <div class="cd-catalog__state" role="status" aria-live="polite">
-        Cargando catálogo de cervezas...
+        Preparando nuestra selección de cervezas artesanales...
       </div>
     } @else if (hasError()) {
       <div class="cd-catalog__state cd-catalog__state--error" role="alert">
@@ -27,8 +27,8 @@
     } @else if (beers().length === 0) {
       <div class="cd-catalog__state">
         <p>
-          Catálogo inicial: <strong>[PENDIENTE DE DEFINIR]</strong>. Aún no hay cervezas
-          registradas para mostrar.
+          Por el momento no hay cervezas disponibles en este lote. Vuelve pronto para conocer
+          nuestras próximas etiquetas.
         </p>
         <a routerLink="/" class="cd-catalog__back-link">Volver a Inicio</a>
       </div>

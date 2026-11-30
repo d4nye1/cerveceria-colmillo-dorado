@@ -151,4 +151,39 @@
       </div>
     }
   </div>
+
+  @if (itemToRemove(); as pendingItem) {
+    <div
+      class="cd-confirm-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-remove-title"
+    >
+      <div class="cd-confirm-modal">
+        <p class="cd-confirm-modal__kicker">Confirmar acción</p>
+        <h2 id="confirm-remove-title" class="cd-confirm-modal__title">
+          ¿Estás seguro de eliminar?
+        </h2>
+        <p class="cd-confirm-modal__text">
+          Se quitará <strong>{{ pendingItem.beer.name }}</strong> de tu selección del carrito.
+        </p>
+        <div class="cd-confirm-modal__actions">
+          <button
+            type="button"
+            class="cd-cart__btn cd-cart__btn--primary"
+            (click)="confirmRemove()"
+          >
+            Sí, eliminar
+          </button>
+          <button
+            type="button"
+            class="cd-cart__btn cd-cart__btn--secondary"
+            (click)="cancelRemove()"
+          >
+            No, conservar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 </section>

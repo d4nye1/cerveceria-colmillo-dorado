@@ -10,7 +10,6 @@
     </header>
 
     <div class="cd-contact__grid">
-      <!-- COLUMNA 1: CANALES DIRECTOS -->
       <article class="cd-contact__card">
         <h2>Canales Oficiales</h2>
         <p class="cd-contact__lead">
@@ -55,7 +54,6 @@
         </ul>
       </article>
 
-      <!-- COLUMNA 2: UBICACIÓN Y HORARIOS -->
       <article class="cd-contact__card">
         <h2>Ubicación y Horarios</h2>
         <p>{{ contactInfo.city }}</p>
@@ -86,7 +84,6 @@
       </article>
     </div>
 
-    <!-- FORMULARIO DE MENSAJE DIRECTO -->
     <article class="cd-contact__form-card">
       <h2>Envíanos un Mensaje</h2>
       <p class="cd-contact__lead">
@@ -95,8 +92,14 @@
 
       @if (sentFeedback()) {
         <div class="cd-contact__alert" role="status" aria-live="polite">
-          Gracias, <strong>{{ name }}</strong>. Para respuesta inmediata también puedes enviarnos tu
-          mensaje directo por
+          Tu mensaje fue enviado correctamente a <strong>{{ contactInfo.email }}</strong>. En breve
+          nos pondremos en contacto contigo.
+        </div>
+      }
+
+      @if (sendError()) {
+        <div class="cd-contact__alert" role="alert">
+          No fue posible enviar el mensaje en este momento. Por favor escríbenos directamente por
           <a [href]="contactInfo.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           o al correo <strong>{{ contactInfo.email }}</strong>.
         </div>
@@ -122,6 +125,7 @@
               type="text"
               name="email"
               [(ngModel)]="email"
+              required
               maxlength="120"
               placeholder="correo@ejemplo.com o 55..."
             />
@@ -132,7 +136,9 @@
           <span>Motivo de contacto</span>
           <select name="inquiryType" [(ngModel)]="inquiryType">
             <option value="Pedido directo">Pedido directo</option>
-            <option value="Compra mayorista (3 a 5 cajas)">Compra mayorista (3 a 5 cajas)</option>
+            <option value="Compra mayorista (mínimo $4,000 MXN)">
+              Compra mayorista (mínimo $4,000 MXN)
+            </option>
             <option value="Evento o barra">Evento o barra</option>
             <option value="Consulta general">Consulta general</option>
           </select>
@@ -151,7 +157,13 @@
         </label>
 
         <div class="cd-contact__form-actions">
-          <button type="submit" class="cd-btn cd-btn--gold">Registrar Consulta</button>
+          <button type="submit" class="cd-btn cd-btn--gold" [disabled]="isSending()">
+            @if (isSending()) {
+              Enviando mensaje...
+            } @else {
+              Enviar Mensaje
+            }
+          </button>
           <a
             [href]="contactInfo.whatsappUrl"
             target="_blank"

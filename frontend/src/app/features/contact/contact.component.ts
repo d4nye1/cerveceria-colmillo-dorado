@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -11,14 +11,16 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
 })
-export class ContactComponent {
+export class ContactComponent implements OnDestroy {
   private readonly http = inject(HttpClient);
+  private progressTimer: ReturnType<typeof setInterval> | null = null;
 
   readonly contactInfo = {
     brand: 'Cervecería Colmillo Dorado',
     slogan: 'El precio de ser leyenda.',
     city: 'Tlalnepantla de Baz, Estado de México, México.',
-    address: 'Ciervos Montañistas M.225 L.2243, Lázaro Cárdenas, Tlalnepantla de Baz, Estado de México.',
+    address:
+      'Ciervos Montañistas M.225 L.2243, Lázaro Cárdenas, Tlalnepantla de Baz, Estado de México.',
     email: 'colmillo.dorado.cerveza@gmail.com',
     hours: '07:00 – 15:00 hrs',
     whatsappUrl: 'https://wa.me/525582457051',
@@ -33,8 +35,44 @@ export class ContactComponent {
   message = '';
 
   readonly isSending = signal(false);
+  readonly sendProgress = signal(0);
   readonly sentFeedback = signal(false);
   readonly sendError = signal(false);
+
+  ngOnDestroy(): void {
+    this.stopProgressTimer();
+  }
+
+  private startProgressTimer(): void {
+    this.stopProgressTimer();
+    this.sendProgress.set(5);
+
+    this.progressTimer = setInterval(() => {
+      const current = this.sendProgress();
+      if (current < 45) {
+        this.sendProgress.set(current + 4);
+      } else if (current < 75) {
+        this.sendProgress.set(current + 2);
+      } else if (current < 94) {
+        this.sendProgress.set(current + 1);
+      }
+    }, 900);
+  }
+
+  private stopProgressTimer(): void {
+    if (this.progressTimer !== null) {
+      clearInterval(this.progressTimer);
+      this.progressTimer = null;
+    }
+  }
+
+  get loadingStatusLabel(): string {
+    const p = this.sendProgress();
+    if (p < 30) return 'Preparando tu solicitud...';
+    if (p < 65) return 'Conectando con Cervecería Colmillo Dorado...';
+    if (p < 95) return 'Enviando mensaje a nuestro equipo...';
+    return '¡Mensaje entregado!';
+  }
 
   onSubmit(): void {
     const cleanName = this.name.trim();
@@ -46,6 +84,7 @@ export class ContactComponent {
     this.isSending.set(true);
     this.sentFeedback.set(false);
     this.sendError.set(false);
+    this.startProgressTimer();
 
     const endpoint = `https://formsubmit.co/ajax/${this.contactInfo.email}`;
     const headers = new HttpHeaders({
@@ -65,14 +104,20 @@ export class ContactComponent {
 
     this.http.post(endpoint, payload, { headers }).subscribe({
       next: () => {
-        this.isSending.set(false);
-        this.sentFeedback.set(true);
-        this.name = '';
-        this.email = '';
-        this.inquiryType = 'Pedido directo';
-        this.message = '';
+        this.stopProgressTimer();
+        this.sendProgress.set(100);
+
+        setTimeout(() => {
+          this.isSending.set(false);
+          this.sentFeedback.set(true);
+          this.name = '';
+          this.email = '';
+          this.inquiryType = 'Pedido directo';
+          this.message = '';
+        }, 650);
       },
       error: () => {
+        this.stopProgressTimer();
         this.isSending.set(false);
         this.sendError.set(true);
       },

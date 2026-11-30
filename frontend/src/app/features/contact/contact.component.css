@@ -228,8 +228,13 @@
   color: #0b0b0c;
 }
 
-.cd-btn--gold:hover {
+.cd-btn--gold:hover:not(:disabled) {
   background-color: #e3bc5d;
+}
+
+.cd-btn--gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .cd-btn--outline {
@@ -241,6 +246,140 @@
 .cd-btn--outline:hover {
   border-color: #e3bc5d;
   color: #e3bc5d;
+}
+
+/* VENTANA EMERGENTE DE CARGA CON LOGO LLENÁNDOSE, BARRA Y PORCENTAJE */
+.cd-send-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(5, 5, 6, 0.86);
+  backdrop-filter: blur(6px);
+  animation: cdFadeInModal 0.25s ease-out both;
+}
+
+.cd-send-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1.75rem;
+  background: radial-gradient(circle at 50% 18%, rgba(200, 157, 60, 0.14), transparent 65%),
+    #141418;
+  border: 1px solid #c89d3c;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+}
+
+.cd-logo-loader {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cd-logo-loader__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 157, 60, 0.22);
+  border-top-color: #e3bc5d;
+  animation: cdSpinRing 1.4s linear infinite;
+}
+
+.cd-logo-loader__base,
+.cd-logo-loader__bright {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.cd-logo-loader__base {
+  opacity: 0.22;
+  filter: grayscale(100%);
+}
+
+.cd-logo-loader__fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: clip-path 0.55s ease-out;
+}
+
+.cd-logo-loader__bright {
+  filter: drop-shadow(0 0 12px rgba(200, 157, 60, 0.55));
+}
+
+.cd-send-modal__kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #c89d3c;
+}
+
+.cd-send-modal__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--cd-font-display, Georgia, 'Times New Roman', serif);
+  font-size: 1.25rem;
+  color: #f5f2eb;
+}
+
+.cd-send-modal__percent {
+  margin: 0 0 0.55rem;
+  font-family: var(--cd-font-display, Georgia, 'Times New Roman', serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #e3bc5d;
+}
+
+.cd-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #0b0b0d;
+  border: 1px solid rgba(200, 157, 60, 0.45);
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.cd-progress-track__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f6b1d 0%, #c89d3c 55%, #f0cf73 100%);
+  transition: width 0.55s ease-out;
+  box-shadow: 0 0 10px rgba(227, 188, 93, 0.45);
+}
+
+.cd-send-modal__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #b8b2a6;
+}
+
+@keyframes cdSpinRing {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cdFadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 768px) {

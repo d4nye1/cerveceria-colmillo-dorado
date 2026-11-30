@@ -176,4 +176,49 @@
       </form>
     </article>
   </div>
+
+  <!-- MODAL EMERGENTE DE CARGA CON LOGO LLENÁNDOSE Y PORCENTAJE -->
+  @if (isSending()) {
+    <div
+      class="cd-send-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="send-modal-title"
+      aria-live="polite"
+    >
+      <div class="cd-send-modal">
+        <div class="cd-logo-loader" aria-hidden="true">
+          <!-- Base tenue del logo -->
+          <img src="logo.png" alt="" class="cd-logo-loader__base" />
+          <!-- Capa iluminada que sube según el porcentaje -->
+          <div
+            class="cd-logo-loader__fill"
+            [style.clip-path]="'inset(' + (100 - sendProgress()) + '% 0 0 0)'"
+          >
+            <img src="logo.png" alt="" class="cd-logo-loader__bright" />
+          </div>
+          <div class="cd-logo-loader__ring"></div>
+        </div>
+
+        <p class="cd-send-modal__kicker">Cervecería Colmillo Dorado</p>
+        <h2 id="send-modal-title" class="cd-send-modal__title">{{ loadingStatusLabel }}</h2>
+
+        <div class="cd-send-modal__percent">{{ sendProgress() }}%</div>
+
+        <div
+          class="cd-progress-track"
+          role="progressbar"
+          [attr.aria-valuenow]="sendProgress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div class="cd-progress-track__bar" [style.width.%]="sendProgress()"></div>
+        </div>
+
+        <p class="cd-send-modal__hint">
+          Por favor no cierres esta ventana mientras entregamos tu consulta.
+        </p>
+      </div>
+    </div>
+  }
 </section>

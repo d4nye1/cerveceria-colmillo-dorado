@@ -1,0 +1,49 @@
+<section class="cd-catalog" aria-labelledby="catalog-heading">
+  <div class="cd-catalog__container">
+    <header class="cd-catalog__header">
+      <p class="cd-catalog__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+      <h1 id="catalog-heading" class="cd-catalog__title">Catálogo de Cervezas</h1>
+      <p class="cd-catalog__subtitle">
+        Explora nuestra selección artesanal mexicana. Revisa estilo, graduación, presentación y
+        disponibilidad antes de consultar la ficha completa o agregar al carrito.
+      </p>
+      <p class="cd-catalog__notice" role="note">
+        Los datos de catálogo aún no confirmados oficialmente se muestran como
+        <strong>[PENDIENTE DE DEFINIR]</strong> o <strong>[PRODUCTO DE EJEMPLO]</strong>.
+      </p>
+    </header>
+
+    @if (isLoading()) {
+      <div class="cd-catalog__state" role="status" aria-live="polite">
+        Cargando catálogo de cervezas...
+      </div>
+    } @else if (hasError()) {
+      <div class="cd-catalog__state cd-catalog__state--error" role="alert">
+        <p>No fue posible cargar el catálogo de cervezas en este momento.</p>
+        <button type="button" class="cd-catalog__retry-btn" (click)="loadCatalog()">
+          Reintentar carga
+        </button>
+      </div>
+    } @else if (beers().length === 0) {
+      <div class="cd-catalog__state">
+        <p>
+          Catálogo inicial: <strong>[PENDIENTE DE DEFINIR]</strong>. Aún no hay cervezas
+          registradas para mostrar.
+        </p>
+        <a routerLink="/" class="cd-catalog__back-link">Volver a Inicio</a>
+      </div>
+    } @else {
+      <div class="cd-catalog__grid" role="list">
+        @for (beer of beers(); track beer.slug) {
+          <div class="cd-catalog__grid-item" role="listitem">
+            <app-beer-card
+              [beer]="beer"
+              [addedFeedback]="lastAddedSlug() === beer.slug"
+              (addToCart)="handleAddToCart($event)"
+            />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

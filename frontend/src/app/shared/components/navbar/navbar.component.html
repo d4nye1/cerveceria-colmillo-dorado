@@ -1,0 +1,32 @@
+<header class="cd-header" role="banner">
+  <div class="cd-header__inner">
+    <a class="cd-brand" routerLink="/" aria-label="Cervecería Colmillo Dorado - Inicio">
+      <img class="cd-brand__logo" src="/logo.png" alt="Logo Cervecería Colmillo Dorado" />
+      <span class="cd-brand__text">
+        <strong class="cd-brand__name">Colmillo Dorado</strong>
+        <span class="cd-brand__tagline">El precio de ser leyenda.</span>
+      </span>
+    </a>
+
+    <nav class="cd-nav" aria-label="Navegación principal">
+      <a class="cd-nav__link" routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+        Inicio
+      </a>
+      <a class="cd-nav__link" routerLink="/catalog" routerLinkActive="is-active">
+        Catálogo
+      </a>
+      <a class="cd-nav__link" routerLink="/brewery" routerLinkActive="is-active">
+        Cervecería
+      </a>
+      <a class="cd-nav__link" routerLink="/about" routerLinkActive="is-active">
+        Nosotros
+      </a>
+      <a class="cd-nav__link" routerLink="/contact" routerLinkActive="is-active">
+        Contacto
+      </a>
+      <a class="cd-nav__cart" routerLink="/cart" routerLinkActive="is-active">
+        Carrito
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,93 @@
+.cd-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: #09090b;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.cd-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.cd-brand__logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background-color: #111114;
+}
+
+.cd-brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-brand__name {
+  color: #f0cf65;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cd-brand__tagline {
+  color: #b8b2a6;
+  font-size: 0.75rem;
+}
+
+.cd-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cd-nav__link,
+.cd-nav__cart {
+  color: #f5f2ea;
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cd-nav__link:hover {
+  color: #f0cf65;
+  background-color: #16161b;
+}
+
+.cd-nav__link.is-active {
+  color: #f0cf65;
+  border-color: rgba(212, 175, 55, 0.45);
+  background-color: #16161b;
+}
+
+.cd-nav__cart {
+  color: #09090b;
+  background-color: #d4af37;
+  border-color: #d4af37;
+  font-weight: 600;
+}
+
+.cd-nav__cart:hover {
+  background-color: #f0cf65;
+  border-color: #f0cf65;
+}

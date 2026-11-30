@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: colmillo-dorado-frontend
+    ports:
+      - "18420:80"
+    restart: unless-stopped

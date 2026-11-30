@@ -1,0 +1,77 @@
+<article class="cd-beer-card" [class.cd-beer-card--unavailable]="!isAvailable">
+  <div class="cd-beer-card__media">
+    @if (beer.image_url) {
+      <img
+        [src]="beer.image_url"
+        [alt]="displayName + ' - Cervecería Colmillo Dorado'"
+        loading="lazy"
+      />
+    } @else {
+      <img
+        src="/botellaC.jpeg"
+        alt="Botella de Cervecería Colmillo Dorado - El precio de ser leyenda."
+        class="cd-beer-card__fallback-logo"
+        loading="lazy"
+      />
+    }
+  </div>
+
+  <div class="cd-beer-card__body">
+    <p class="cd-beer-card__brand">Cervecería Colmillo Dorado</p>
+
+    <div class="cd-beer-card__header">
+      <div>
+        <span class="cd-card__style">{{ displayStyle }}</span>
+        <h3 class="cd-card__title">{{ displayName }}</h3>
+      </div>
+      <span
+        class="cd-beer-card__badge"
+        [class.cd-beer-card__badge--available]="isAvailable"
+      >
+        {{ availabilityText }}
+      </span>
+    </div>
+
+    <p class="cd-card__description">{{ displayDescription }}</p>
+
+    <dl class="cd-beer-card__specs">
+      <div>
+        <dt>Graduación alcohólica</dt>
+        <dd>{{ displayAbv }}</dd>
+      </div>
+      <div>
+        <dt>Presentación</dt>
+        <dd>{{ displayPresentation }}</dd>
+      </div>
+    </dl>
+
+    <div class="cd-beer-card__price-row">
+      <span class="cd-beer-card__price-label">Precio</span>
+      <strong class="cd-beer-card__price">
+        ${{ beer.price_mxn | number: '1.2-2' }} <span>MXN</span>
+      </strong>
+    </div>
+
+    <div class="cd-beer-card__actions">
+      <a [routerLink]="['/cervezas', beer.slug]" class="cd-card-btn cd-card-btn--ghost">
+        Ver detalles
+      </a>
+
+      <button
+        type="button"
+        class="cd-card-btn cd-card-btn--gold"
+        [disabled]="!isAvailable"
+        [attr.aria-disabled]="!isAvailable"
+        (click)="onAddClick()"
+      >
+        @if (addedFeedback) {
+          Agregado ✓
+        } @else if (isAvailable) {
+          Agregar al carrito
+        } @else {
+          No disponible
+        }
+      </button>
+    </div>
+  </div>
+</article>

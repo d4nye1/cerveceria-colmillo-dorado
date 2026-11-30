@@ -1,0 +1,9 @@
+<app-age-gate />
+
+<div class="cd-shell" [attr.inert]="ageService.requiresGate() ? '' : null">
+  <app-header />
+  <div class="cd-shell__content">
+    <router-outlet />
+  </div>
+  <app-footer />
+</div>

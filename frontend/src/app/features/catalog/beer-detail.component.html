@@ -1,0 +1,151 @@
+<section class="cd-detail" aria-labelledby="detail-heading">
+  <div class="cd-detail__container">
+    <div class="cd-detail__breadcrumb">
+      <a routerLink="/cervezas" class="cd-detail__back">← Volver al catálogo</a>
+    </div>
+
+    @if (isLoading()) {
+      <div class="cd-detail__state" role="status" aria-live="polite">
+        Cargando ficha técnica de la cerveza...
+      </div>
+    } @else if (notFound()) {
+      <div class="cd-detail__state cd-detail__state--error" role="alert">
+        <h1>Cerveza no encontrada</h1>
+        <p>El estilo solicitado no existe o fue retirado del catálogo actual.</p>
+        <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al catálogo</a>
+      </div>
+    } @else if (hasError()) {
+      <div class="cd-detail__state cd-detail__state--error" role="alert">
+        <h1>Error al consultar el detalle</h1>
+        <p>No fue posible obtener la información de esta cerveza en este momento.</p>
+        <button
+          type="button"
+          class="cd-btn cd-btn--secondary"
+          (click)="loadBeer(beer()?.slug ?? '')"
+        >
+          Reintentar
+        </button>
+      </div>
+    } @else if (beer()) {
+      @let item = beer()!;
+      <article class="cd-detail__card">
+        <div class="cd-detail__media">
+          <img
+            [src]="item.image_url || '/botellaC.jpeg'"
+            [alt]="(item.name || 'Cerveza') + ' - Cervecería Colmillo Dorado'"
+          />
+        </div>
+
+        <div class="cd-detail__info">
+          <div class="cd-detail__top">
+            <div>
+              <p class="cd-detail__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+              @if (item.style) {
+                <span class="cd-detail__style">{{ item.style }}</span>
+              }
+              <h1 id="detail-heading" class="cd-detail__title">{{ item.name || 'N/A' }}</h1>
+            </div>
+            <span
+              class="cd-detail__badge"
+              [class.cd-detail__badge--available]="isAvailable()"
+            >
+              {{ availabilityLabel() }}
+            </span>
+          </div>
+
+          @if (item.description || item.short_description) {
+            <p class="cd-detail__desc">{{ item.description || item.short_description }}</p>
+          }
+
+          <dl class="cd-detail__specs">
+            @if (abvLabel() !== 'N/A') {
+              <div>
+                <dt>Graduación alcohólica</dt>
+                <dd>{{ abvLabel() }}</dd>
+              </div>
+            }
+            @if (ibuLabel() !== 'N/A') {
+              <div>
+                <dt>Amargor</dt>
+                <dd>{{ ibuLabel() }}</dd>
+              </div>
+            }
+            @if (presentationLabel() !== 'N/A') {
+              <div>
+                <dt>Presentación</dt>
+                <dd>{{ presentationLabel() }}</dd>
+              </div>
+            }
+            @if (item.price_mxn !== null && item.price_mxn !== undefined && item.price_mxn > 0) {
+              <div>
+                <dt>Precio unitario</dt>
+                <dd class="cd-detail__price">${{ item.price_mxn | number: '1.2-2' }} MXN</dd>
+              </div>
+            }
+          </dl>
+
+          @if (item.tasting_notes?.length) {
+            <div class="cd-detail__notes">
+              <h2>Notas de Cata</h2>
+              <ul>
+                @for (note of item.tasting_notes; track note) {
+                  <li>{{ note }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <div class="cd-detail__purchase">
+            <div class="cd-detail__qty-group">
+              <span class="cd-detail__qty-label">Cantidad</span>
+              <div class="cd-detail__qty-controls">
+                <button
+                  type="button"
+                  class="cd-qty-btn"
+                  [disabled]="!isAvailable() || quantity() <= 1"
+                  (click)="decreaseQty()"
+                  aria-label="Disminuir cantidad"
+                >
+                  −
+                </button>
+                <span class="cd-qty-value" aria-live="polite">{{ quantity() }}</span>
+                <button
+                  type="button"
+                  class="cd-qty-btn"
+                  [disabled]="!isAvailable()"
+                  (click)="increaseQty()"
+                  aria-label="Aumentar cantidad"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <div class="cd-detail__actions">
+              <button
+                type="button"
+                class="cd-btn cd-btn--primary"
+                [disabled]="!isAvailable()"
+                (click)="addToCart()"
+              >
+                @if (addedFeedback()) {
+                  Agregado al carrito ✓
+                } @else if (isAvailable()) {
+                  Agregar al carrito
+                } @else {
+                  No disponible
+                }
+              </button>
+              <a routerLink="/carrito" class="cd-btn cd-btn--secondary">Ir al carrito</a>
+            </div>
+          </div>
+
+          <p class="cd-detail__sim-note">
+            +18 · Prohibida su venta a menores de edad. El abuso en el consumo de este producto es
+            nocivo para la salud. Pedidos directos por mensaje oficial.
+          </p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

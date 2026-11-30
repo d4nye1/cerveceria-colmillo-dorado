@@ -1,0 +1,154 @@
+<section class="cd-cart" aria-labelledby="cart-heading">
+  <div class="cd-cart__container">
+    <header class="cd-cart__header">
+      <p class="cd-cart__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+      <h1 id="cart-heading" class="cd-cart__title">Tu Selección de Cervezas</h1>
+      <p class="cd-cart__subtitle">
+        Revisa los estilos agregados o ajusta cantidades antes de enviar tu pedido por mensaje
+        directo.
+      </p>
+
+      <div class="cd-cart__sim-banner" role="alert" aria-live="polite">
+        <span class="cd-cart__sim-tag">Aviso de Pedidos</span>
+        <p>
+          Lo sentimos, en este momento solo se pueden hacer pedidos por mensaje. Manda un mensaje
+          por WhatsApp o contacto y en breve contestaremos.
+        </p>
+      </div>
+    </header>
+
+    @if (cartService.feedback(); as feedback) {
+      <div class="cd-cart__feedback" role="status" aria-live="polite">
+        <span>{{ feedback.message }}</span>
+        <button
+          type="button"
+          class="cd-cart__feedback-close"
+          (click)="cartService.clearFeedback()"
+        >
+          Cerrar
+        </button>
+      </div>
+    }
+
+    @if (cartService.isEmpty()) {
+      <div class="cd-cart__empty">
+        <img
+          src="/logo.png"
+          alt="Logo de Cervecería Colmillo Dorado"
+          class="cd-cart__empty-logo"
+        />
+        <h2 class="cd-cart__empty-title">Tu carrito aún está vacío</h2>
+        <p class="cd-cart__empty-text">
+          Explora nuestras cervezas artesanales mexicanas y añade tus estilos preferidos para
+          preparar tu solicitud por mensaje.
+        </p>
+        <a routerLink="/cervezas" class="cd-cart__btn cd-cart__btn--primary">
+          Explorar catálogo
+        </a>
+      </div>
+    } @else {
+      <div class="cd-cart__layout">
+        <div class="cd-cart__items" role="list">
+          @for (item of cartService.items(); track item.beer.slug) {
+            <article class="cd-cart-item" role="listitem">
+              <div class="cd-cart-item__media">
+                <img
+                  [src]="item.beer.image_url || '/botellaC.jpeg'"
+                  [alt]="item.beer.name"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="cd-cart-item__info">
+                @if (item.beer.style) {
+                  <span class="cd-cart-item__style">{{ item.beer.style }}</span>
+                }
+                <h2 class="cd-cart-item__name">
+                  <a [routerLink]="['/cervezas', item.beer.slug]">{{ item.beer.name }}</a>
+                </h2>
+                <p class="cd-cart-item__unit-price">
+                  Precio unitario: <strong>${{ item.beer.price_mxn | number: '1.2-2' }} MXN</strong>
+                </p>
+
+                <div class="cd-cart-item__controls">
+                  <div class="cd-qty" role="group" [attr.aria-label]="'Cantidad de ' + item.beer.name">
+                    <button
+                      type="button"
+                      class="cd-qty__btn"
+                      [attr.aria-label]="'Disminuir cantidad de ' + item.beer.name"
+                      (click)="onDecrement(item)"
+                    >
+                      −
+                    </button>
+                    <span class="cd-qty__value" aria-live="polite">{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      class="cd-qty__btn"
+                      [attr.aria-label]="'Aumentar cantidad de ' + item.beer.name"
+                      (click)="onIncrement(item)"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div class="cd-cart-item__line-total">
+                    <span class="cd-cart-item__line-label">Subtotal</span>
+                    <span class="cd-cart-item__line-amount">
+                      ${{ item.subtotal_mxn | number: '1.2-2' }} MXN
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="cd-cart-item__remove"
+                    [attr.aria-label]="'Eliminar ' + item.beer.name + ' del carrito'"
+                    (click)="onRemove(item)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <aside class="cd-cart-summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="cd-cart-summary__title">Resumen del Pedido</h2>
+          <dl class="cd-cart-summary__rows">
+            <div class="cd-cart-summary__row">
+              <dt>Artículos</dt>
+              <dd>{{ cartService.totalUnits() }}</dd>
+            </div>
+            <div class="cd-cart-summary__row">
+              <dt>Subtotal</dt>
+              <dd>${{ cartService.subtotalMxn() | number: '1.2-2' }} MXN</dd>
+            </div>
+            <div class="cd-cart-summary__row cd-cart-summary__row--total">
+              <dt>Total estimado</dt>
+              <dd>${{ cartService.totalMxn() | number: '1.2-2' }} MXN</dd>
+            </div>
+          </dl>
+
+          <p class="cd-cart-summary__notice">
+            Lo sentimos, en este momento solo se pueden hacer pedidos por mensaje. Manda un mensaje
+            y en breve contestaremos.
+          </p>
+
+          <div class="cd-cart-summary__actions">
+            <a
+              href="https://wa.me/525582457051"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-cart__btn cd-cart__btn--primary"
+            >
+              Enviar Pedido por WhatsApp
+            </a>
+            <a routerLink="/contacto" class="cd-cart__btn cd-cart__btn--secondary">
+              Enviar Mensaje en Contacto
+            </a>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

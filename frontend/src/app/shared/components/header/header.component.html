@@ -1,0 +1,50 @@
+<!-- frontend/src/app/shared/components/header/header.component.html -->
+<header class="cd-header">
+  <div class="cd-header__inner">
+    <a routerLink="/" class="cd-brand" (click)="closeMenu()">
+      <img
+        src="/logo.png"
+        alt="Logo de Cervecería Colmillo Dorado"
+        class="cd-brand__logo"
+      />
+      <span class="cd-brand__text">
+        <span class="cd-brand__name">Colmillo Dorado</span>
+        <span class="cd-brand__tagline">El precio de ser leyenda.</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="cd-burger"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="cd-nav-menu"
+      aria-label="Abrir o cerrar menú de navegación"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="cd-nav-menu" class="cd-nav" [class.cd-nav--open]="menuOpen()" aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+        Inicio
+      </a>
+      <a routerLink="/cervezas" routerLinkActive="is-active" (click)="closeMenu()">
+        Cervezas
+      </a>
+      <a routerLink="/cerveceria" routerLinkActive="is-active" (click)="closeMenu()">
+        La Cervecería
+      </a>
+      <a routerLink="/contacto" routerLinkActive="is-active" (click)="closeMenu()">
+        Contacto
+      </a>
+      <a routerLink="/carrito" routerLinkActive="is-active" class="cd-cart-link" (click)="closeMenu()">
+        <span>Carrito</span>
+        <span class="cd-cart-badge" aria-label="Artículos en el carrito">
+          {{ cartService.totalUnits() }}
+        </span>
+      </a>
+    </nav>
+  </div>
+</header>

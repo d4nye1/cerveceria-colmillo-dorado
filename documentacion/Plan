@@ -1,0 +1,78 @@
+# `plan.md` — Plan Técnico de Implementación: Cervecería Colmillo Dorado
+
+**Basado en:** `spec.md` (v1.0.0) y Documento de Diseño UX/UI  
+**Estado:** Plan técnico inicial — Previo a `tasks.md` y escritura de código  
+**Proyecto:** Sitio Web Comercial de Cervecería Colmillo Dorado (Tlalnepantla de Baz, Estado de México)
+
+---
+
+## 1. Arquitectura general
+
+Se propone una arquitectura **cliente-servidor desacoplada** con separación clara entre **Frontend** y **Backend**, mantenible, directa y adecuada para un proyecto académico y profesional sin sobreingeniería:
+
+* **Frontend:** Aplicación web desacoplada en **Angular** (TypeScript, HTML5, CSS3) encargada de la experiencia visual de marca (*"El precio de ser leyenda."*), la puerta de mayoría de edad (+18), la navegación entre vistas, el catálogo y ficha de cervezas, el carrito de compras, los formularios de compra simulada y la presentación institucional/ubicación.
+* **Backend:** Servicio API REST en **Python (FastAPI)** encargado de exponer el catálogo de cervezas, validar entradas de compra simulada, aplicar reglas de negocio del lado del servidor y generar/devolver confirmaciones de simulación sin ejecutar cobros reales.
+* **Persistencia / Datos:** Para esta fase inicial, el catálogo y las simulaciones de compra operan mediante **estructura de datos en memoria / repositorio JSON inicial** en el backend `[PENDIENTE DE DEFINIR: incorporación de base de datos relacional como PostgreSQL en fases posteriores o datos definitivos del catálogo]`.
+
+---
+
+## 2. Tecnologías propuestas
+
+* **Frontend:**
+  * **Angular** (CLI, TypeScript, componentes modulares/standalone, servicios HTTP y enrutamiento).
+  * **HTML5 semántico y CSS3** (variables CSS para paleta oscura `#0B0B0C` / `#141417` y acentos dorados `#C89D3C` / `#E0B856`, diseño responsive y accesibilidad).
+* **Backend:**
+  * **Python 3.11+** con **FastAPI** y **Pydantic** para contratos de datos y validación de entradas.
+  * **Uvicorn** como servidor ASGI en entorno de desarrollo/pruebas.
+* **Herramientas de apoyo:** Git/GitHub para control de versiones; sin pasarelas de pago reales ni infraestructura compleja innecesaria en esta etapa.
+
+---
+
+## 3. Estructura de carpetas
+
+```text
+colmillo-dorado-web/
+├── spec.md
+├── plan.md
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── core/
+│   │   │   │   ├── guards/
+│   │   │   │   ├── models/
+│   │   │   │   └── services/
+│   │   │   ├── shared/
+│   │   │   │   ├── components/
+│   │   │   │   └── directives/
+│   │   │   ├── features/
+│   │   │   │   ├── age-gate/
+│   │   │   │   ├── home/
+│   │   │   │   ├── catalog/
+│   │   │   │   ├── product-detail/
+│   │   │   │   ├── cart/
+│   │   │   │   ├── checkout/
+│   │   │   │   ├── about/
+│   │   │   │   └── contact/
+│   │   │   ├── app.component.ts
+│   │   │   ├── app.component.html
+│   │   │   ├── app.component.css
+│   │   │   └── app.routes.ts
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   └── icons/
+│   │   ├── styles.css
+│   │   └── main.ts
+│   ├── angular.json
+│   ├── package.json
+│   └── tsconfig.json
+└── backend/
+    ├── app/
+    │   ├── api/
+    │   │   └── routes/
+    │   ├── core/
+    │   ├── data/
+    │   ├── models/
+    │   ├── services/
+    │   └── main.py
+    ├── tests/
+    └── requirements.txt

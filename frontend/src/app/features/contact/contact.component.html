@@ -1,0 +1,167 @@
+<section class="cd-contact" aria-labelledby="contact-heading">
+  <div class="cd-contact__container">
+    <header class="cd-contact__header">
+      <p class="cd-contact__kicker">{{ contactInfo.brand }} · {{ contactInfo.slogan }}</p>
+      <h1 id="contact-heading" class="cd-contact__title">Contacto y Pedidos Directos</h1>
+      <p class="cd-contact__subtitle">
+        Atención directa para pedidos por mensaje, consultas de disponibilidad, eventos y alianzas
+        mayoristas.
+      </p>
+    </header>
+
+    <div class="cd-contact__grid">
+      <!-- COLUMNA 1: CANALES DIRECTOS -->
+      <article class="cd-contact__card">
+        <h2>Canales Oficiales</h2>
+        <p class="cd-contact__lead">
+          En este momento todos los pedidos se atienden directamente por mensaje para brindarte
+          seguimiento personalizado.
+        </p>
+
+        <ul class="cd-contact__links">
+          <li>
+            <a
+              [href]="contactInfo.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel cd-contact__channel--gold"
+            >
+              <span>WhatsApp Oficial · {{ contactInfo.whatsappDisplay }}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contactInfo.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel"
+            >
+              <span>Instagram · &#64;colmillo.dorado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contactInfo.facebookUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel"
+            >
+              <span>Facebook · Cervecería Colmillo Dorado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- COLUMNA 2: UBICACIÓN Y HORARIOS -->
+      <article class="cd-contact__card">
+        <h2>Ubicación y Horarios</h2>
+        <p>{{ contactInfo.city }}</p>
+
+        <dl class="cd-contact__details">
+          <div>
+            <dt>Dirección exacta</dt>
+            <dd>{{ contactInfo.address }}</dd>
+          </div>
+          <div>
+            <dt>Correo electrónico</dt>
+            <dd>
+              <a [href]="'mailto:' + contactInfo.email" class="cd-contact__mail">
+                {{ contactInfo.email }}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Horario de atención</dt>
+            <dd>{{ contactInfo.hours }}</dd>
+          </div>
+        </dl>
+
+        <p class="cd-contact__catalog-note">
+          También puedes armar tu selección en nuestro
+          <a routerLink="/cervezas" class="cd-contact__inline-link">catálogo artesanal</a>.
+        </p>
+      </article>
+    </div>
+
+    <!-- FORMULARIO DE MENSAJE DIRECTO -->
+    <article class="cd-contact__form-card">
+      <h2>Envíanos un Mensaje</h2>
+      <p class="cd-contact__lead">
+        Completa tus datos o escríbenos por WhatsApp y en breve contestaremos tu solicitud.
+      </p>
+
+      @if (sentFeedback()) {
+        <div class="cd-contact__alert" role="status" aria-live="polite">
+          Gracias, <strong>{{ name }}</strong>. Para respuesta inmediata también puedes enviarnos tu
+          mensaje directo por
+          <a [href]="contactInfo.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          o al correo <strong>{{ contactInfo.email }}</strong>.
+        </div>
+      }
+
+      <form class="cd-contact__form" (ngSubmit)="onSubmit()">
+        <div class="cd-contact__row">
+          <label class="cd-field">
+            <span>Nombre completo</span>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              required
+              maxlength="100"
+              placeholder="Tu nombre"
+            />
+          </label>
+
+          <label class="cd-field">
+            <span>Correo o teléfono de contacto</span>
+            <input
+              type="text"
+              name="email"
+              [(ngModel)]="email"
+              maxlength="120"
+              placeholder="correo@ejemplo.com o 55..."
+            />
+          </label>
+        </div>
+
+        <label class="cd-field">
+          <span>Motivo de contacto</span>
+          <select name="inquiryType" [(ngModel)]="inquiryType">
+            <option value="Pedido directo">Pedido directo</option>
+            <option value="Compra mayorista (3 a 5 cajas)">Compra mayorista (3 a 5 cajas)</option>
+            <option value="Evento o barra">Evento o barra</option>
+            <option value="Consulta general">Consulta general</option>
+          </select>
+        </label>
+
+        <label class="cd-field">
+          <span>Mensaje</span>
+          <textarea
+            name="message"
+            rows="4"
+            [(ngModel)]="message"
+            required
+            maxlength="800"
+            placeholder="Indícanos los estilos y cantidades de tu interés..."
+          ></textarea>
+        </label>
+
+        <div class="cd-contact__form-actions">
+          <button type="submit" class="cd-btn cd-btn--gold">Registrar Consulta</button>
+          <a
+            [href]="contactInfo.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cd-btn cd-btn--outline"
+          >
+            Mandar Mensaje por WhatsApp
+          </a>
+        </div>
+      </form>
+    </article>
+  </div>
+</section>

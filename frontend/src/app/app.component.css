@@ -1,0 +1,9 @@
+.cd-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-shell__content {
+  flex: 1;
+}

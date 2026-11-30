@@ -1,0 +1,256 @@
+<div class="cd-home cd-home--dark">
+  <!-- 1. PANTALLA INICIAL / HERO -->
+  <header class="cd-hero" aria-labelledby="hero-title">
+    <video
+      class="cd-hero__video"
+      [src]="mediaAssets.fondoVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
+    <div class="cd-hero__overlay" aria-hidden="true"></div>
+
+    <div class="cd-container cd-hero__inner">
+      <div class="cd-hero__grid">
+        <div class="cd-hero__copy">
+          <span class="cd-hero__origin">Venerada en cada rincón · Origen Mexicano</span>
+          <h1 id="hero-title" class="cd-hero__title">Colmillo Dorado</h1>
+          <p class="cd-hero__slogan">El precio de ser leyenda.</p>
+          <p class="cd-hero__lead">
+            Cerveza artesanal mexicana forjada con carácter, espuma densa y precisión técnica.
+            Una propuesta concebida para quienes distinguen lo auténtico.
+          </p>
+
+          <div class="cd-hero__actions">
+            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar la Colección</a>
+            <a routerLink="/cerveceria" class="cd-btn cd-btn--secondary">El Legado</a>
+          </div>
+        </div>
+
+        <aside class="cd-hero__brand-mark" aria-label="Identidad de Cervecería Colmillo Dorado">
+          <img
+            [src]="mediaAssets.logo"
+            alt="Emblema de Cervecería Colmillo Dorado"
+            class="cd-hero__logo-free"
+          />
+          <p class="cd-hero__brand-caption"></p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="cd-main">
+    <!-- 2. CERVEZAS DESTACADAS -->
+    <section class="cd-section cd-featured" aria-labelledby="featured-title">
+      <div class="cd-container">
+        <div class="cd-section__head cd-section__head--row">
+          <div>
+            <span class="cd-kicker">La Colección</span>
+            <h2 id="featured-title" class="cd-section-title">Cervezas Destacadas</h2>
+          </div>
+          <a routerLink="/cervezas" class="cd-link-arrow">Ver catálogo completo →</a>
+        </div>
+
+        @if (isLoadingBeers()) {
+          <div class="cd-status-box" role="status" aria-live="polite">
+            Cargando selección de cervezas artesanales...
+          </div>
+        } @else if (loadError()) {
+          <div class="cd-status-box cd-status-box--error" role="alert">
+            <p>No fue posible cargar las cervezas destacadas en este momento.</p>
+            <button type="button" class="cd-btn cd-btn--secondary" (click)="loadFeaturedBeers()">
+              Reintentar
+            </button>
+          </div>
+        } @else if (featuredBeers().length === 0) {
+          <div class="cd-status-box">
+            Pronto publicaremos nuestra selección de cervezas disponibles.
+          </div>
+        } @else {
+          <div class="cd-featured__grid">
+            @for (beer of featuredBeers(); track beer.slug) {
+              <app-beer-card
+                [beer]="beer"
+                [addedFeedback]="recentlyAddedSlug() === beer.slug"
+                (addToCart)="onAddToCart($event)"
+              />
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- 3. MISIÓN (gerreroC.jpeg) -->
+    <section
+      id="mision"
+      class="cd-section cd-philosophy"
+      aria-labelledby="mission-title"
+    >
+      <div class="cd-container cd-philosophy__grid">
+        <div class="cd-philosophy__media">
+          <img
+            [src]="mediaAssets.misionGuerrero"
+            alt="Guerrero y mística de Cervecería Colmillo Dorado"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="cd-philosophy__content">
+          <span class="cd-kicker">Misión · Solo para los dignos</span>
+          <h2 id="mission-title" class="cd-section-title">Nuestra Misión</h2>
+          <p class="cd-section-quote">
+            “Lo último que ven quienes se rinden es el brillo dorado del colmillo.”
+          </p>
+
+          <div class="cd-prose-stack">
+            @for (paragraph of missionParagraphs; track paragraph) {
+              <p class="cd-prose-stack__item">{{ paragraph }}</p>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISIÓN (presentacionC.jpeg) -->
+    <section
+      id="vision"
+      class="cd-section cd-home-ritual"
+      aria-labelledby="vision-title"
+    >
+      <div class="cd-container cd-home-ritual__grid">
+        <div class="cd-home-ritual__content">
+          <span class="cd-kicker">Visión · Colmillo en casa</span>
+          <h2 id="vision-title" class="cd-section-title">Nuestra Visión</h2>
+
+          <div class="cd-prose-stack">
+            @for (paragraph of visionParagraphs; track paragraph) {
+              <p class="cd-prose-stack__item">{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="cd-home-ritual__actions">
+            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar Cervezas</a>
+            <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Consultar por Mensaje</a>
+          </div>
+        </div>
+
+        <div class="cd-home-ritual__media">
+          <img
+            [src]="mediaAssets.visionPresentacion"
+            alt="Presentación de Cervecería Colmillo Dorado en casa"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PILARES DE LA MARCA -->
+    <section class="cd-section cd-manifesto" aria-labelledby="manifesto-title">
+      <div class="cd-container">
+        <div class="cd-section__head">
+          <span class="cd-kicker">Oficio Cervecero</span>
+          <h2 id="manifesto-title" class="cd-section-title">
+            Fuerza, elegancia y carácter en cada lote
+          </h2>
+          <p class="cd-section-desc">
+            <strong>Cervecería Colmillo Dorado</strong> nace en Tlalnepantla de Baz, Estado de
+            México, para unir precisión técnica, identidad propia y calidad constante.
+          </p>
+        </div>
+
+        <div class="cd-pillars-grid">
+          @for (pillar of brandPillars; track pillar.code) {
+            <article class="cd-pillar-card">
+              <span class="cd-pillar-card__code">{{ pillar.code }}</span>
+              <h3>{{ pillar.title }}</h3>
+              <p>{{ pillar.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIAS -->
+    <section class="cd-section cd-experience" aria-labelledby="experience-title">
+      <div class="cd-container">
+        <div class="cd-section__head cd-section__head--row">
+          <div>
+            <span class="cd-kicker">Presencia y Ritual</span>
+            <h2 id="experience-title" class="cd-section-title">Mesa, temporada y alianza</h2>
+            <p class="cd-section-desc">
+              Pensada para el disfrute consciente, la sobriedad estética y las alianzas
+              comerciales con carácter.
+            </p>
+          </div>
+          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al Catálogo</a>
+        </div>
+
+        <div class="cd-experience__grid">
+          @for (exp of brandExperiences; track exp.number) {
+            <article class="cd-experience-card">
+              <span class="cd-experience-card__num">{{ exp.number }}</span>
+              <h3>{{ exp.title }}</h3>
+              <p>{{ exp.detail }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NUESTRA ESENCIA + SELLOS -->
+    <section class="cd-section cd-essence" aria-labelledby="essence-title">
+      <div class="cd-container">
+        <div class="cd-essence__box">
+          <div class="cd-essence__copy">
+            <span class="cd-kicker">Nuestra Esencia</span>
+            <h2 id="essence-title" class="cd-section-title">
+              Estándar superior para quienes valoran la distinción
+            </h2>
+            <p class="cd-section-desc">
+              <strong>Colmillo Dorado</strong> es una cervecería artesanal mexicana enfocada en la
+              excelencia y la calidad selecta. Cada estilo refleja un estándar exigente que honra el
+              oficio, el carácter y el esfuerzo: <em>El precio de ser leyenda</em>.
+            </p>
+          </div>
+
+          <ul class="cd-essence__seals" aria-label="Sellos de identidad">
+            @for (seal of essenceSeals; track seal) {
+              <li class="cd-essence__seal">{{ seal }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTO DIRECTO -->
+    <section class="cd-section cd-contact-preview" aria-labelledby="contact-preview-title">
+      <div class="cd-container cd-contact-preview__box">
+        <div>
+          <span class="cd-kicker">Contacto</span>
+          <h2 id="contact-preview-title" class="cd-section-title">
+            Tlalnepantla de Baz, Estado de México
+          </h2>
+          <p class="cd-contact-preview__text">
+            WhatsApp oficial: <strong>{{ officialLinks.whatsappDisplay }}</strong> · Instagram:
+            <strong>&#64;colmillo.dorado</strong>. Pedidos y atención directa por mensaje para
+            clientes, barras y ventas mayoristas.
+          </p>
+        </div>
+
+        <div class="cd-contact-preview__actions">
+          <a
+            [href]="officialLinks.whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cd-btn cd-btn--primary"
+          >
+            Enviar Mensaje por WhatsApp
+          </a>
+          <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Ir a Contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

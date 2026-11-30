@@ -1,0 +1,200 @@
+<section class="cd-checkout" aria-labelledby="checkout-heading">
+  <div class="cd-checkout__container">
+    <header class="cd-checkout__header">
+      <p class="cd-checkout__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+      <h1 id="checkout-heading" class="cd-checkout__title">Checkout Simulado</h1>
+      <div class="cd-checkout__sim-banner" role="note">
+        <span class="cd-checkout__sim-tag">Simulación Sin Cobro</span>
+        <p>
+          Este formulario genera un comprobante de <strong>compra simulada</strong> (RN-002).
+          No se realizan cargos reales ni se solicitan tarjetas o cuentas bancarias.
+        </p>
+      </div>
+    </header>
+
+    @if (orderReceipt(); as receipt) {
+      <article class="cd-receipt" aria-live="polite">
+        <div class="cd-receipt__top">
+          <div>
+            <span class="cd-receipt__kicker">Comprobante de Simulación</span>
+            <h2 class="cd-receipt__folio">Folio: {{ receipt.simulation_id }}</h2>
+          </div>
+          <span class="cd-receipt__badge">SIMULADO</span>
+        </div>
+
+        <p class="cd-receipt__message">{{ receipt.message }}</p>
+
+        <dl class="cd-receipt__meta">
+          <div>
+            <dt>Solicitante</dt>
+            <dd>{{ receipt.customer_name }}</dd>
+          </div>
+          <div>
+            <dt>Fecha UTC</dt>
+            <dd>{{ receipt.created_at | date: 'medium' }}</dd>
+          </div>
+        </dl>
+
+        <div class="cd-receipt__table-wrap">
+          <table class="cd-receipt__table">
+            <thead>
+              <tr>
+                <th>Estilo</th>
+                <th>Cant.</th>
+                <th>Precio Unit.</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of receipt.items; track item.beer_slug) {
+                <tr>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>${{ item.unit_price_mxn | number: '1.2-2' }} MXN</td>
+                  <td>${{ item.subtotal_mxn | number: '1.2-2' }} MXN</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cd-receipt__total">
+          <span>Total Simulado</span>
+          <strong>${{ receipt.total_mxn | number: '1.2-2' }} MXN</strong>
+        </div>
+
+        <div class="cd-receipt__actions">
+          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar más cervezas</a>
+          <a routerLink="/" class="cd-btn cd-btn--secondary">Volver a Inicio</a>
+        </div>
+      </article>
+    } @else {
+      <div class="cd-checkout__layout">
+        <form
+          class="cd-checkout-form"
+          [formGroup]="checkoutForm"
+          (ngSubmit)="onSubmit()"
+          novalidate
+        >
+          <h2 class="cd-checkout-form__title">Datos del Solicitante</h2>
+
+          @if (submitError(); as errorMsg) {
+            <div class="cd-checkout-form__alert" role="alert">
+              {{ errorMsg }}
+            </div>
+          }
+
+          <div class="cd-field">
+            <label for="full_name">Nombre completo *</label>
+            <input
+              id="full_name"
+              type="text"
+              formControlName="full_name"
+              placeholder="Ej. Ernesto Daniel López Bedolla"
+              autocomplete="name"
+            />
+            @if (hasError('full_name')) {
+              <span class="cd-field__error">Ingresa tu nombre completo (mínimo 2 caracteres).</span>
+            }
+          </div>
+
+          <div class="cd-field-row">
+            <div class="cd-field">
+              <label for="email">Correo electrónico *</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="correo@ejemplo.com"
+                autocomplete="email"
+              />
+              @if (hasError('email')) {
+                <span class="cd-field__error">Ingresa un correo electrónico válido.</span>
+              }
+            </div>
+
+            <div class="cd-field">
+              <label for="phone">Teléfono de contacto *</label>
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="55 0000 0000"
+                autocomplete="tel"
+              />
+              @if (hasError('phone')) {
+                <span class="cd-field__error">Ingresa un número válido (mínimo 8 dígitos).</span>
+              }
+            </div>
+          </div>
+
+          <div class="cd-field">
+            <label for="delivery_mode">Modalidad de entrega *</label>
+            <select id="delivery_mode" formControlName="delivery_mode">
+              <option value="Recolección en Tlalnepantla de Baz">
+                Recolección en Tlalnepantla de Baz
+              </option>
+              <option value="Envío local CDMX / Área Metropolitana">
+                Envío local CDMX / Área Metropolitana
+              </option>
+              <option value="Cotización B2B / Restaurantes y Distribuidores">
+                Cotización B2B / Restaurantes y Distribuidores
+              </option>
+            </select>
+          </div>
+
+          <div class="cd-field">
+            <label for="notes">Notas adicionales (opcional)</label>
+            <textarea
+              id="notes"
+              rows="3"
+              formControlName="notes"
+              placeholder="Comentarios sobre horario, presentación o evento..."
+            ></textarea>
+            @if (hasError('notes')) {
+              <span class="cd-field__error">Máximo 400 caracteres.</span>
+            }
+          </div>
+
+          <div class="cd-checkout-form__actions">
+            <button
+              type="submit"
+              class="cd-btn cd-btn--primary"
+              [disabled]="isSubmitting() || cartService.isEmpty()"
+            >
+              @if (isSubmitting()) {
+                Generando simulación...
+              } @else {
+                Confirmar pedido simulado
+              }
+            </button>
+            <a routerLink="/carrito" class="cd-btn cd-btn--secondary">Volver al carrito</a>
+          </div>
+        </form>
+
+        <aside class="cd-checkout-summary" aria-labelledby="checkout-summary-heading">
+          <h2 id="checkout-summary-heading" class="cd-checkout-summary__title">
+            Resumen del Pedido
+          </h2>
+
+          <ul class="cd-checkout-summary__list">
+            @for (item of cartService.items(); track item.beer.slug) {
+              <li>
+                <div>
+                  <strong>{{ item.beer.name }}</strong>
+                  <span>{{ item.quantity }} × ${{ item.beer.price_mxn | number: '1.2-2' }} MXN</span>
+                </div>
+                <span>${{ item.subtotal_mxn | number: '1.2-2' }} MXN</span>
+              </li>
+            }
+          </ul>
+
+          <div class="cd-checkout-summary__total">
+            <span>Total a simular</span>
+            <strong>${{ cartService.totalMxn() | number: '1.2-2' }} MXN</strong>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

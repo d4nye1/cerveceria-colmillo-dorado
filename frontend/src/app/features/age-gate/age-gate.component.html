@@ -1,0 +1,94 @@
+@if (ageService.requiresGate()) {
+  <div
+    class="cd-age-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="age-gate-title"
+    aria-describedby="age-gate-desc"
+  >
+    <div class="cd-age-gate__backdrop" aria-hidden="true"></div>
+
+    <div class="cd-age-gate__panel">
+      <header class="cd-age-gate__header">
+        <img
+          src="/logo.png"
+          alt="Emblema de Cervecería Colmillo Dorado"
+          class="cd-age-gate__logo"
+        />
+        <p class="cd-age-gate__brand">Cervecería Colmillo Dorado</p>
+        <p class="cd-age-gate__slogan">“El precio de ser leyenda.”</p>
+      </header>
+
+      @if (!ageService.isBlocked()) {
+        <h1 id="age-gate-title" class="cd-age-gate__title">
+          Solo para Mayores de 18 Años
+        </h1>
+
+        <p id="age-gate-desc" class="cd-age-gate__message">
+          Cada lote nace con temple y oficio, pero su acceso en México es exclusivo para
+          mayores de <strong>18 años</strong>. Confirma que cuentas con la edad legal para
+          entrar y explorar nuestras cervezas.
+        </p>
+
+        <div class="cd-age-gate__actions">
+          <button
+            #confirmBtn
+            type="button"
+            class="cd-age-btn cd-age-btn--primary"
+            (click)="onConfirmAge()"
+          >
+            Confirmo ser mayor de 18 años
+          </button>
+
+          <button
+            type="button"
+            class="cd-age-btn cd-age-btn--secondary"
+            (click)="onDeclineAge()"
+          >
+            Soy menor de 18 años
+          </button>
+        </div>
+      } @else {
+        <h1 id="age-gate-title" class="cd-age-gate__title cd-age-gate__title--restricted">
+          El Camino Aún Espera · +18
+        </h1>
+
+        <p id="age-gate-desc" class="cd-age-gate__message">
+          En apego a la normativa vigente en México para bebidas alcohólicas, el acceso a
+          este sitio es exclusivo para mayores de <strong>18 años</strong>. Tu momento llegará Guerrero;
+          por ahora el catálogo permanece cerrado.
+        </p>
+
+        @if (exitAttempted) {
+          <p class="cd-age-gate__exit-note" role="status" aria-live="polite">
+            Has elegido salir del sitio. Si tu navegador no cerró la pestaña automáticamente,
+            cierra esta ventana o mantente fuera de la tienda.
+          </p>
+        }
+
+        <div class="cd-age-gate__actions">
+          <button
+            #returnBtn
+            type="button"
+            class="cd-age-btn cd-age-btn--danger"
+            (click)="onLeaveSite()"
+          >
+            Salir del sitio
+          </button>
+
+          <button
+            type="button"
+            class="cd-age-btn cd-age-btn--ghost"
+            (click)="onReevaluate()"
+          >
+            Rectificar edad
+          </button>
+        </div>
+      }
+
+      <footer class="cd-age-gate__legal">
+        Consumo responsable. Evita el exceso. · Tlalnepantla de Baz, Estado de México.
+      </footer>
+    </div>
+  </div>
+}

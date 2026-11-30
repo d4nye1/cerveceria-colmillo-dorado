@@ -1,0 +1,318 @@
+# `spec.md` — Especificación Funcional del Proyecto: Cervecería Colmillo Dorado
+
+**Documento:** Especificación Principal de Requisitos (SDD — Fase 1)  
+**Estado:** Borrador Formal — Pendiente de Aprobación  
+**Proyecto:** Sitio Web Comercial de Cervecería Colmillo Dorado  
+**Versión:** 1.0.0  
+
+---
+
+## 1. Descripción del proyecto
+
+Desarrollo de un sitio web comercial para **Cervecería Colmillo Dorado**, una cervecería artesanal mexicana con sede en Tlalnepantla de Baz, Estado de México. El sitio tiene como finalidad proyectar la identidad premium de la marca, exhibir su catálogo de cervezas artesanales con información detallada por producto, permitir la gestión de un carrito de compras, ejecutar un flujo de compra simulado (sin procesamiento de pagos reales en esta etapa) y presentar información institucional, de ubicación y de contacto.
+
+---
+
+## 2. Identidad de la marca
+
+* **Nombre:** Cervecería Colmillo Dorado
+* **Concepto:** Cervecería artesanal mexicana premium.
+* **Eslogan:** *"El precio de ser leyenda."*
+* **Declaración oficial de la empresa:**  
+  > *"Colmillo Dorado es una cervecería artesanal mexicana enfocada en la excelencia, la innovación y la calidad selecta. Nuestro compromiso es elaborar cervezas únicas con carácter, diseñadas para quienes buscan experiencias auténticas y exclusivas. Cada estilo refleja un estándar superior, pensado para un consumidor exigente que valora tradición, pasión y distinción. Más que una bebida, Colmillo Dorado representa esfuerzo, perseverancia y grandeza: El precio de ser leyenda."*
+* **Atributos clave de identidad:**
+  * Origen artesanal mexicano.
+  * Calidad premium y selecta.
+  * Exclusividad y distinción.
+  * Fuerza y carácter.
+  * Tradición e innovación.
+  * Perseverancia y grandeza.
+  * Simbología vinculada al concepto de "colmillo dorado" y la construcción de una leyenda.
+  * Orientación hacia consumidores exigentes.
+
+---
+
+## 3. Problema
+
+Cervecería Colmillo Dorado posee una propuesta artesanal mexicana diferenciada y una narrativa de marca definida, pero carece de una plataforma web comercial que articule su posicionamiento y canalice la exploración de sus productos. Como consecuencia:
+
+1. No existe un punto digital oficial que comunique la filosofía, el origen y la identidad premium de la cervecería.
+2. Los consumidores potenciales no cuentan con un catálogo estructurado para consultar los estilos y especificaciones de cada cerveza.
+3. No existe un recorrido digital estandarizado que permita seleccionar productos, gestionar un carrito y simular un pedido antes de establecer contacto o compra real.
+
+---
+
+## 4. Objetivo general
+
+Definir y construir el sitio web comercial de **Cervecería Colmillo Dorado** para presentar su identidad artesanal mexicana premium, exhibir su catálogo de cervezas con fichas detalladas, habilitar un carrito de compras con proceso de compra simulado y facilitar el acceso a la historia, ubicación y canales de contacto de la cervecería.
+
+---
+
+## 5. Objetivos específicos
+
+1. Comunicar de forma clara y memorable la narrativa de marca, valores y el eslogan *"El precio de ser leyenda"*.
+2. Proveer un catálogo de cervezas artesanales fácil de explorar en distintos dispositivos.
+3. Presentar información completa y estructurada de cada cerveza para respaldar la decisión del consumidor.
+4. Implementar un carrito de compras funcional para agregar, modificar y eliminar productos.
+5. Implementar un proceso de compra simulado completo con validación de datos y confirmación en pantalla, dejando explícito que no se realizan cargos reales.
+6. Exponer la información institucional de la cervecería, su ubicación y sus medios de contacto.
+7. Garantizar el cumplimiento de criterios de accesibilidad, diseño responsive, seguridad básica y control de mayoría de edad aplicable al mercado mexicano.
+
+---
+
+## 6. Usuarios objetivo
+
+* **Consumidor artesanal exigente:** Persona mayor de edad (18+ años en México) que busca cervezas artesanales de alta calidad, valora el detalle en estilos y perfiles de sabor, y desea explorar el catálogo y simular un pedido.
+* **Visitante / entusiasta de marca:** Usuario atraído por la identidad visual y narrativa de Cervecería Colmillo Dorado que desea conocer la historia de la marca, su filosofía y su ubicación.
+* **Contacto comercial o cliente directo:** Persona o aliado interesado en ubicar la cervecería o establecer comunicación directa para consultas comerciales `[PENDIENTE DE DEFINIR]`.
+
+---
+
+## 7. Historias de usuario
+
+* **HU-001 (Validación de edad):**  
+  Como visitante del sitio  
+  Quiero confirmar que cumplo con la mayoría de edad legal en México  
+  Para acceder al contenido comercial de bebidas alcohólicas de forma responsable.
+
+* **HU-002 (Identidad de marca):**  
+  Como visitante  
+  Quiero conocer la propuesta de valor, los valores y el mensaje oficial de Cervecería Colmillo Dorado  
+  Para comprender la identidad premium y el concepto de leyenda detrás de la marca.
+
+* **HU-003 (Exploración de catálogo):**  
+  Como consumidor artesanal  
+  Quiero explorar el catálogo de cervezas disponibles  
+  Para identificar los estilos ofrecidos por la cervecería.
+
+* **HU-004 (Consulta de detalle de producto):**  
+  Como consumidor exigente  
+  Quiero visualizar la información detallada de una cerveza específica  
+  Para evaluar sus características, presentación y precio antes de seleccionarla.
+
+* **HU-005 (Gestión de carrito):**  
+  Como comprador potencial  
+  Quiero agregar cervezas al carrito, modificar sus cantidades o eliminarlas  
+  Para armar y ajustar mi pedido antes de finalizarlo.
+
+* **HU-006 (Compra simulada):**  
+  Como usuario del sitio  
+  Quiero completar un proceso de compra simulado con mis datos básicos y revisar el resumen final  
+  Para experimentar el flujo de pedido y obtener una confirmación sin realizar pagos reales.
+
+* **HU-007 (Historia de la cervecería):**  
+  Como visitante interesado  
+  Quiero leer sobre la historia, tradición e innovación de la cervecería  
+  Para conocer el respaldo artesanal detrás de sus productos.
+
+* **HU-008 (Ubicación y contacto):**  
+  Como visitante o cliente potencial  
+  Quiero consultar la ubicación de la cervecería y los medios de contacto disponibles  
+  Para saber dónde se encuentra y cómo comunicarme con la marca.
+
+---
+
+## 8. Requisitos funcionales
+
+* **RF-001 (Control de acceso por edad):** El sistema debe presentar un mecanismo de validación de mayoría de edad (18 años o más) previo a permitir la navegación e interacción con el catálogo y proceso de compra.
+* **RF-002 (Presentación de marca):** El sistema debe desplegar en la vista principal la identidad de Cervecería Colmillo Dorado, su declaración oficial, sus valores clave y el eslogan *"El precio de ser leyenda"*.
+* **RF-003 (Listado de catálogo):** El sistema debe mostrar el catálogo de cervezas con vista resumida por producto (imagen, nombre, estilo, precio y estado de disponibilidad) `[PENDIENTE DE DEFINIR: filtros u ordenamiento]`.
+* **RF-004 (Detalle de cerveza):** El sistema debe permitir acceder a la vista o panel de detalle de cada cerveza con toda su ficha descriptiva y técnica.
+* **RF-005 (Agregar al carrito):** El sistema debe permitir agregar productos disponibles al carrito desde el catálogo o desde el detalle del producto, actualizando de inmediato el indicador visual de artículos en el carrito.
+* **RF-006 (Administración del carrito):** El sistema debe permitir visualizar los productos agregados, incrementar o decrementar cantidades, eliminar artículos individuales y recalcular subtotales y total en tiempo real.
+* **RF-007 (Persistencia local del carrito):** El sistema debe conservar el estado del carrito durante la sesión de navegación del usuario `[PENDIENTE DE DEFINIR: persistencia entre recargas del navegador]`.
+* **RF-008 (Proceso de compra simulado):** El sistema debe ofrecer un flujo de finalización de pedido simulado que solicite datos básicos del comprador/entrega, valide campos obligatorios, muestre el resumen final de la orden y genere una pantalla de confirmación simulada.
+* **RF-009 (Sección institucional):** El sistema debe incluir una sección dedicada a la cervecería que comunique su filosofía de excelencia, tradición, innovación, fuerza y carácter.
+* **RF-010 (Ubicación y contacto):** El sistema debe mostrar la ubicación de la cervecería en Tlalnepantla de Baz, Estado de México, y los canales de contacto `[PENDIENTE DE DEFINIR: dirección exacta, mapa embebido y formulario de contacto]`.
+
+---
+
+## 9. Requisitos no funcionales
+
+* **RNF-001 (Rendimiento):** Las vistas y transiciones del sitio deben cargarse de forma fluida sin bloqueos perceptibles durante la exploración del catálogo o actualización del carrito.
+* **RNF-002 (Usabilidad):** La arquitectura de información debe permitir al usuario ubicar el catálogo, el detalle de producto y el carrito en no más de dos interacciones desde cualquier vista.
+* **RNF-003 (Consistencia estética):** La presentación visual debe reflejar sobriedad, carácter premium, fuerza y distinción acordes a la identidad de Colmillo Dorado.
+* **RNF-004 (Mantenibilidad):** Los datos del catálogo y textos institucionales deben estar estructurados de forma limpia y desacoplada de la presentación para facilitar futuras actualizaciones.
+* **RNF-005 (Compatibilidad):** El sitio debe operar correctamente en las versiones actuales de los principales navegadores web de escritorio y dispositivos móviles.
+* **RNF-006 (Claridad de simulación):** Todo el flujo de checkout y confirmación debe indicar de manera visible e inequívoca que se trata de una **compra simulada** sin cobro real.
+
+---
+
+## 10. Reglas de negocio
+
+* **RN-001 (Restricción legal de edad):** Solo los usuarios que declaren tener 18 años o más pueden navegar el sitio y utilizar el carrito/compra simulada. Si el usuario indica ser menor de edad, se debe restringir el acceso y mostrar un mensaje informativo.
+* **RN-002 (Naturaleza simulada de la transacción):** Ninguna orden generada en esta versión del sitio representa una venta financiera real, ni solicita datos bancarios reales, ni compromete inventario físico real `[PENDIENTE DE DEFINIR: sincronización futura con inventario]`.
+* **RN-003 (Cantidades en el carrito):** Todo artículo en el carrito debe tener una cantidad entera mínima de `1`. Si el usuario reduce la cantidad a `0`, el artículo debe eliminarse del carrito `[PENDIENTE DE DEFINIR: cantidad máxima permitida por producto o pedido]`.
+* **RN-004 (Productos no disponibles):** Un producto marcado como agotado o no disponible no puede agregarse al carrito; su estado debe mostrarse claramente en el catálogo y en su ficha.
+* **RN-005 (Moneda y precios):** Todos los precios del catálogo, carrito y compra simulada deben expresarse en Pesos Mexicanos (MXN) `[PENDIENTE DE DEFINIR: si los precios incluyen impuestos o si se simula costo de envío]`.
+* **RN-006 (Carrito vacío):** El usuario no puede iniciar el proceso de compra simulado si el carrito contiene `0` artículos.
+
+---
+
+## 11. Estructura de navegación
+
+La navegación principal estará accesible desde un encabezado persistente en todo el sitio (adaptable a menú móvil) e incluirá las siguientes rutas/vistas previstas:
+
+| Sección / Vista | Ruta prevista | Propósito |
+| :--- | :--- | :--- |
+| **Validación de Edad** | Gate / Modal inicial (`/`) | Verificación de mayoría de edad (+18) antes de acceder al sitio. |
+| **Inicio** | `/` | Presentación de marca, eslogan, mensaje oficial, destacados del catálogo y acceso a la historia. |
+| **Catálogo de Cervezas** | `/cervezas` | Exploración completa de las cervezas artesanales disponibles. |
+| **Detalle de Cerveza** | `/cervezas/:slug` | Ficha completa de una cerveza específica y acción de compra. |
+| **La Cervecería** | `/cerveceria` | Historia, filosofía, valores, tradición e innovación de Colmillo Dorado. |
+| **Ubicación y Contacto** | `/contacto` | Ubicación en Tlalnepantla de Baz, Estado de México, y canales de contacto. |
+| **Carrito de Compras** | `/carrito` (o panel lateral + vista dedicada) | Revisión y edición de productos seleccionados y cálculo de totales. |
+| **Compra Simulada (Checkout)** | `/checkout` | Formulario de datos simulados, resumen del pedido y confirmación final. |
+
+`[PENDIENTE DE DEFINIR: confirmar si se prefiere navegación multipágina con rutas dedicadas o navegación híbrida con panel lateral para el carrito]`
+
+---
+
+## 12. Flujo del usuario
+
+1. **Ingreso y verificación de edad:** El usuario accede al dominio del sitio y visualiza la pantalla/modal de verificación de mayoría de edad (+18).
+   * *Si indica que es menor de edad:* El sistema bloquea el acceso al sitio y muestra un aviso de restricción legal.
+   * *Si confirma tener 18 años o más:* Se registra su confirmación y accede a la página de **Inicio**.
+2. **Descubrimiento de marca:** En **Inicio**, el usuario conoce la identidad de Cervecería Colmillo Dorado, su filosofía y su eslogan *"El precio de ser leyenda"*, y decide explorar el catálogo o conocer más sobre la cervecería.
+3. **Exploración del catálogo:** El usuario navega hacia **Catálogo de Cervezas**, revisa las opciones disponibles y selecciona una cerveza para ver su información completa.
+4. **Consulta de detalle:** En **Detalle de Cerveza**, revisa el estilo, graduación alcohólica, descripción, notas y precio, y decide agregar una o más unidades al carrito.
+5. **Revisión del carrito:** El usuario accede al **Carrito de Compras**, verifica los productos seleccionados, ajusta cantidades o elimina artículos y revisa el importe total simulado.
+6. **Proceso de compra simulado:** Con al menos un producto en el carrito, pulsa continuar a la compra simulada, completa los datos requeridos en **Checkout** y revisa el resumen final.
+7. **Confirmación de simulación:** El usuario confirma la orden simulada y visualiza el comprobante/resumen de confirmación en pantalla con el aviso de simulación completada.
+8. **Consulta institucional / contacto (opcional):** En cualquier momento, el usuario puede visitar **La Cervecería** o **Ubicación y Contacto** para conocer más sobre la empresa.
+
+---
+
+## 13. Catálogo de productos
+
+El catálogo contendrá las cervezas artesanales de Cervecería Colmillo Dorado. La lista definitiva de productos y sus valores específicos se encuentra `[PENDIENTE DE DEFINIR]`.
+
+Cada producto del catálogo deberá estructurarse con los siguientes atributos:
+
+* **Identificador único:** Código o slug único del producto `[PENDIENTE DE DEFINIR]`.
+* **Nombre:** Nombre oficial de la cerveza `[PENDIENTE DE DEFINIR]`.
+* **Estilo:** Estilo cervecero artesanal (ej. IPA, Stout, Lager, etc.) `[PENDIENTE DE DEFINIR]`.
+* **Descripción:** Reseña narrativa que conecte el carácter de la cerveza con la identidad de la marca `[PENDIENTE DE DEFINIR]`.
+* **Graduación alcohólica (ABV):** Porcentaje de alcohol por volumen `[PENDIENTE DE DEFINIR]`.
+* **Amargor (IBU):** Unidades internacionales de amargor (opcional según estilo) `[PENDIENTE DE DEFINIR]`.
+* **Presentación:** Formato y contenido neto (ej. botella 355 ml, lata 473 ml, paquete) `[PENDIENTE DE DEFINIR]`.
+* **Precio:** Precio unitario en MXN `[PENDIENTE DE DEFINIR]`.
+* **Imagen:** Fotografía o recurso visual oficial del producto `[PENDIENTE DE DEFINIR]`.
+* **Disponibilidad:** Estado comercial (`Disponible` / `Agotado` / `Próximamente`) `[PENDIENTE DE DEFINIR]`.
+* **Características / Notas de cata:** Perfil aromático, sabor, apariencia, maridaje sugerido o temperatura de servicio `[PENDIENTE DE DEFINIR]`.
+
+---
+
+## 14. Carrito
+
+El módulo de carrito permitirá gestionar los productos seleccionados previo a la compra simulada:
+
+* **Visualización de ítems:** Mostrar imagen miniatura, nombre de la cerveza, presentación, precio unitario, cantidad seleccionada y subtotal por línea.
+* **Controles de cantidad:** Botones accesibles para incrementar (`+`) y decrementar (`-`) unidades de cada producto.
+* **Eliminación de productos:** Acción explícita para quitar un producto completo del carrito.
+* **Resumen de importes:** Cálculo automático de subtotal, cargos simulados aplicables `[PENDIENTE DE DEFINIR: envío simulado o impuestos incluidos]` y total general en MXN.
+* **Estado vacío:** Mensaje claro cuando no haya productos en el carrito, acompañado de un enlace directo al catálogo de cervezas.
+* **Acción principal:** Botón para proceder al flujo de compra simulado (habilitado únicamente cuando exista al menos un producto en el carrito).
+
+---
+
+## 15. Proceso de compra
+
+El proceso de compra será **estrictamente simulado** y constará de las siguientes etapas:
+
+1. **Aviso visible de simulación:** Banner o leyenda destacada indicando que el proceso es una simulación de pedido y no procesa pagos reales.
+2. **Captura de datos del cliente / entrega simulada:** Formulario con validaciones de formato y campos obligatorios `[PENDIENTE DE DEFINIR: campos exactos; sugerido: nombre completo, correo electrónico, teléfono, modalidad de entrega o recolección en cervecería, dirección simulada y notas]`.
+3. **Resumen de la orden simulada:** Vista previa detallada con los productos, cantidades, precios, total y datos ingresados antes de confirmar.
+4. **Confirmación de compra simulada:** Al confirmar, el sistema limpia o cierra la orden en curso, genera un identificador/folio de simulación `[PENDIENTE DE DEFINIR: formato de folio y opción de descarga/impresión]` y muestra un mensaje de confirmación junto con los datos de contacto de la cervecería.
+
+---
+
+## 16. Diseño responsive
+
+* **Enfoque adaptable:** El diseño deberá adaptarse de forma fluida a teléfonos móviles (desde `360px`), tabletas (`768px`) y pantallas de escritorio (`1024px` a `1440px+`).
+* **Navegación móvil:** El menú superior se transformará en un menú desplegable/colapsable en pantallas pequeñas, manteniendo visible el acceso al carrito y su contador.
+* **Cuadrículas y fichas:** Las tarjetas del catálogo se distribuirán en 1 columna en móvil, 2 columnas en tableta y 3 o 4 columnas en escritorio según el volumen de productos `[PENDIENTE DE DEFINIR]`.
+* **Interacción táctil:** Todos los botones, selectores de cantidad y enlaces contarán con áreas táctiles adecuadas y separación suficiente para evitar pulsaciones accidentales.
+* **Sin desbordamiento:** Ninguna vista deberá generar desplazamiento horizontal no deseado.
+
+---
+
+## 17. Accesibilidad
+
+* **Semántica HTML:** Uso correcto de etiquetas estructurales (`header`, `nav`, `main`, `section`, `article`, `footer`) y jerarquía lógica de encabezados (`h1` único por vista).
+* **Contraste visual:** Relación de contraste suficiente entre texto y fondos oscuros/claros para garantizar lectura cómoda en toda la interfaz (objetivo WCAG 2.1 nivel AA).
+* **Navegación por teclado:** Todos los controles interactivos (modal de edad, tarjetas, carrito, formularios) deben ser alcanzables y operables mediante teclado con estados de foco claramente visibles.
+* **Textos alternativos y etiquetas:** Todas las imágenes de marca y producto deben incluir atributos `alt` descriptivos; todos los campos de formulario deben asociarse a etiquetas `<label>` explícitas y mensajes de error comprensibles.
+
+---
+
+## 18. Seguridad
+
+* **Ausencia de captura financiera sensible:** El sitio no debe solicitar, procesar ni almacenar números de tarjetas de crédito/débito, códigos CVV ni credenciales bancarias reales.
+* **Validación y saneamiento de entradas:** Todos los campos ingresados en formularios de compra simulada o contacto deben validarse en tipo, longitud y formato, neutralizando caracteres maliciosos (prevención básica contra XSS).
+* **Comunicación segura:** El despliegue productivo deberá operar bajo protocolo HTTPS.
+* **Privacidad mínima:** Los datos ingresados en la simulación no deben exponerse públicamente ni compartirse con terceros `[PENDIENTE DE DEFINIR: si los pedidos simulados solo viven en memoria/navegador o se almacenan en servidor]`.
+
+---
+
+## 19. Restricción de edad
+
+Dado que Cervecería Colmillo Dorado comercializa bebidas alcohólicas en México:
+
+* **Verificación de mayoría de edad (+18):** Al ingresar al sitio por primera vez en la sesión, se desplegará una barrera de verificación de edad que preguntará al usuario si es mayor de 18 años.
+* **Bloqueo ante negativa:** Si el usuario selecciona que es menor de edad, se impedirá el acceso al catálogo, carrito y proceso de compra, mostrando un aviso conforme a la restricción legal en México.
+* **Leyendas de consumo responsable:** El pie de página y las secciones comerciales incluirán advertencias de consumo responsable y prohibición de venta a menores de edad `[PENDIENTE DE DEFINIR: textos legales específicos requeridos por la empresa]`.
+
+---
+
+## 20. Criterios de aceptación
+
+* **CA-001 (Puerta de edad):**  
+  *Dado* que un usuario ingresa por primera vez al sitio,  
+  *Cuando* aparece el control de verificación de edad y selecciona que tiene menos de 18 años,  
+  *Entonces* el sistema impide el acceso al catálogo y muestra un mensaje de restricción;  
+  *Y cuando* confirma tener 18 años o más, accede al contenido del sitio.
+
+* **CA-002 (Identidad de marca):**  
+  *Dado* que un usuario verificado accede a la página de Inicio,  
+  *Cuando* visualiza la sección principal,  
+  *Entonces* encuentra el nombre **Cervecería Colmillo Dorado**, su mensaje oficial y el eslogan *"El precio de ser leyenda."*.
+
+* **CA-003 (Exploración y detalle de catálogo):**  
+  *Dado* que el usuario navega al catálogo de cervezas,  
+  *Cuando* selecciona una cerveza disponible,  
+  *Entonces* visualiza su ficha completa con estilo, graduación alcohólica, presentación, descripción, características y precio.
+
+* **CA-004 (Gestión de carrito):**  
+  *Dado* que el usuario agrega una cerveza disponible al carrito,  
+  *Cuando* abre el carrito e incrementa o decrementa la cantidad,  
+  *Entonces* el subtotal del producto, el total general y el contador del carrito se actualizan correctamente;  
+  *Y cuando* elimina el producto o lo reduce a `0`, desaparece del carrito.
+
+* **CA-005 (Compra simulada):**  
+  *Dado* que el usuario tiene al menos un producto en el carrito,  
+  *Cuando* completa los campos obligatorios del formulario de checkout simulado y confirma la orden,  
+  *Entonces* el sistema muestra un resumen final de confirmación indicando explícitamente que se trata de una simulación sin cobro real.
+
+* **CA-006 (Información institucional y contacto):**  
+  *Dado* que el usuario accede a las secciones de La Cervecería y Contacto,  
+  *Cuando* consulta su contenido,  
+  *Entonces* visualiza la historia/filosofía de la marca, su ubicación en Tlalnepantla de Baz, Estado de México, y los medios de contacto definidos.
+
+* **CA-007 (Adaptabilidad responsive):**  
+  *Dado* que el sitio se abre en pantalla móvil (`360px`), tableta (`768px`) y escritorio (`1280px`),  
+  *Cuando* el usuario recorre todas las vistas y el proceso de compra simulado,  
+  *Entonces* todos los elementos son legibles, operables y carecen de desbordamiento horizontal.
+
+---
+
+## 21. Información pendiente
+
+Los siguientes puntos deben definirse y aprobarse con la empresa antes de elaborar el plan de desarrollo e iniciar la implementación:
+
+1. **Catálogo inicial de cervezas:** Cantidad exacta de cervezas para el lanzamiento, nombres oficiales, estilos, ABV, IBU, presentaciones (ml/paquetes), precios en MXN, notas de cata, disponibilidad y fotografías o recursos gráficos oficiales.
+2. **Datos de contacto y ubicación pública:** Dirección exacta o referencia pública en Tlalnepantla de Baz, Estado de México, horarios de atención, correo electrónico, teléfono/WhatsApp, redes sociales y definición de si se incluirá un formulario de contacto.
+3. **Campos y comportamiento de la compra simulada:** Lista exacta de campos del formulario de checkout, modalidades de entrega/recolección simulada, cálculo o no de envío simulado y formato del comprobante/folio de confirmación.
+4. **Mecánica de navegación y carrito:** Confirmación entre arquitectura multipágina con rutas independientes o vista única con secciones/panel lateral de carrito.
+5. **Textos legales y de consumo responsable:** Leyendas exactas para el control de mayoría de edad (+18) y avisos de consumo responsable en el pie de página.
+6. **Recursos visuales de marca:** Logotipo oficial en alta calidad, paleta cromática y activos gráficos asociados al colmillo dorado y la identidad mexicana de la marca.

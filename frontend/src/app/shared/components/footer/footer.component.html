@@ -1,0 +1,99 @@
+<!-- frontend/src/app/shared/components/footer/footer.component.html -->
+<footer class="cd-footer" aria-labelledby="cd-footer-brand">
+  <div class="cd-footer__inner">
+    <div class="cd-footer__col cd-footer__col--brand">
+      <p id="cd-footer-brand" class="cd-footer__brand">Cervecería Colmillo Dorado</p>
+      <p class="cd-footer__slogan">El precio de ser leyenda.</p>
+      <p class="cd-footer__essence">
+        Cervecería artesanal mexicana enfocada en la excelencia y la calidad selecta. Cada lote
+        refleja carácter, oficio y distinción para quienes valoran lo auténtico.
+      </p>
+      <address class="cd-footer__meta">
+        Tlalnepantla de Baz, Estado de México, México.
+      </address>
+
+      <div class="cd-footer__seals" aria-label="Distintivos de calidad">
+        @for (seal of essenceSeals; track seal) {
+          <span class="cd-footer__seal-item">{{ seal }}</span>
+        }
+      </div>
+
+      <div class="cd-footer__socials" aria-label="Redes sociales de Cervecería Colmillo Dorado">
+        <a
+          class="cd-footer__social-link"
+          href="https://wa.me/525582457051"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          WhatsApp
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cd-footer__social-link"
+          href="https://www.instagram.com/colmillo.dorado?igsh=ZmxvbGEyYnc3cTBv"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          Instagram
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cd-footer__social-link"
+          href="https://www.facebook.com/share/1B5HitmZrV/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          Facebook
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="cd-footer__col cd-footer__nav" aria-label="Enlaces del pie de página">
+      <p class="cd-footer__heading">Explorar</p>
+      <ul class="cd-footer__nav-list">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a routerLink="/cervezas" routerLinkActive="is-active">Cervezas</a>
+        </li>
+        <li>
+          <a routerLink="/cerveceria" routerLinkActive="is-active">La Cervecería</a>
+        </li>
+        <li>
+          <a routerLink="/contacto" routerLinkActive="is-active">Contacto</a>
+        </li>
+        <li>
+          <a routerLink="/carrito" routerLinkActive="is-active">Carrito</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="cd-footer__col cd-footer__legal">
+      <p class="cd-footer__heading">Consumo responsable</p>
+      <div class="cd-footer__notice">
+        <p>
+          <strong>Prohibida su venta a menores de edad (+18):</strong> No compartir con menores de
+          edad. El abuso en el consumo de este producto es nocivo para la salud. Evita el exceso.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cd-footer__bottom">
+    <p class="cd-footer__copyright">
+      © {{ currentYear }} Cervecería Colmillo Dorado. Todos los derechos reservados.
+    </p>
+    <span class="cd-footer__badge">+18 · Evita el exceso</span>
+  </div>
+</footer>

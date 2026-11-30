@@ -1,0 +1,226 @@
+.cd-beer-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #141418;
+  color: #f5f2eb;
+  border: 1px solid rgba(200, 157, 60, 0.28);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cd-beer-card:hover {
+  transform: translateY(-3px);
+  border-color: #c89d3c;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.cd-beer-card--unavailable {
+  opacity: 0.9;
+}
+
+.cd-beer-card__media {
+  height: 175px;
+  background-color: #0b0b0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.08);
+}
+
+.cd-beer-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cd-beer-card__fallback-logo {
+  width: 105px !important;
+  height: auto !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
+
+.cd-beer-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.95rem 1.1rem;
+}
+
+.cd-beer-card__brand {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #c89d3c;
+}
+
+.cd-beer-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.cd-beer-card__style,
+.cd-card__style {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #b8b2a6;
+}
+
+.cd-beer-card__title,
+.cd-card__title {
+  margin: 0.1rem 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: #f5f2eb;
+}
+
+.cd-beer-card__badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid rgba(245, 242, 235, 0.18);
+  color: #b8b2a6;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.cd-beer-card__badge--available {
+  color: #79d6a3;
+  border-color: rgba(121, 214, 163, 0.45);
+  background-color: rgba(61, 139, 98, 0.14);
+}
+
+.cd-beer-card__desc,
+.cd-card__description {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: #b8b2a6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.cd-beer-card__specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(245, 242, 235, 0.09);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.09);
+}
+
+.cd-beer-card__specs dt {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8c867b;
+}
+
+.cd-beer-card__specs dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f5f2eb;
+}
+
+.cd-beer-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  margin-bottom: 0.75rem;
+}
+
+.cd-beer-card__price-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8c867b;
+}
+
+.cd-beer-card__price {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #f5f2eb;
+}
+
+.cd-beer-card__price span {
+  font-size: 0.78rem;
+  color: #c89d3c;
+}
+
+.cd-beer-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0.55rem;
+}
+
+.cd-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.cd-card-btn:focus-visible {
+  outline: 2px solid #e3bc5d;
+  outline-offset: 2px;
+}
+
+.cd-card-btn--ghost {
+  background-color: #0b0b0c;
+  border-color: rgba(200, 157, 60, 0.45);
+  color: #f5f2eb;
+}
+
+.cd-card-btn--ghost:hover {
+  border-color: #e3bc5d;
+}
+
+.cd-card-btn--gold {
+  background-color: #c89d3c;
+  color: #0b0b0c;
+}
+
+.cd-card-btn--gold:hover:not(:disabled) {
+  background-color: #e3bc5d;
+}
+
+.cd-card-btn--gold:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.cd-card-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .cd-beer-card__actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'd4nye1/cerveceria-colmillo-dorado'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -54,6 +55,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.repository == 'd4nye1/cerveceria-colmillo-dorado'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

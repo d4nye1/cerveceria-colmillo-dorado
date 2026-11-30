@@ -1,0 +1,1676 @@
+============================================================
+AUDITORIA DE RUTAS Y ASSETS - CERVECERIA COLMILLO DORADO
+============================================================
+
+1. ARCHIVOS REALES EN frontend/public (respetar mayusculas/minusculas):
+total 25152
+drwxr-xr-x 2 daniel daniel     4096 Nov 30 09:46 .
+drwxr-xr-x 7 daniel daniel     4096 Nov 30 10:54 ..
+-rw-rw-r-- 1 daniel daniel  2238387 Nov 30 09:01 botellaC.jpeg
+-rw-rw-r-- 1 daniel daniel    99822 Nov 28 14:53 cerveza-ipa.jpeg
+-rw-rw-r-- 1 daniel daniel   185034 Nov 30 09:18 chicha.jpeg
+-rw-rw-r-- 1 daniel daniel   159784 Nov 29 16:58 etiqueta.jpeg
+-rw-r--r-- 1 daniel daniel    15086 Nov 27 15:14 favicon.ico
+-rw-rw-r-- 1 daniel daniel  2556538 Nov 30 09:02 gerreroC.jpeg
+-rw-rw-r-- 1 daniel daniel    44740 Aug 11 13:09 logo.jpeg
+-rw-rw-r-- 1 daniel daniel   100465 Nov 29 16:27 logo.png
+-rw-rw-r-- 1 daniel daniel  2704458 Nov 30 09:01 presentacionC.jpeg
+-rw-rw-r-- 1 daniel daniel 17619818 Nov 28 14:55 video-1.mp4
+
+2. POSIBLES RUTAS ABSOLUTAS (/...) O ASSETS EN frontend/src:
+frontend/src/index.html:8:  <link rel="icon" type="image/png" href="/logo.png">
+frontend/src/index.html:9:  <link rel="apple-touch-icon" href="/logo.png">
+frontend/src/app/shared/components/footer/footer.component.html:68:          <a routerLink="/cervezas" routerLinkActive="is-active">Cervezas</a>
+frontend/src/app/shared/components/footer/footer.component.html:71:          <a routerLink="/cerveceria" routerLinkActive="is-active">La Cervecería</a>
+frontend/src/app/shared/components/footer/footer.component.html:74:          <a routerLink="/contacto" routerLinkActive="is-active">Contacto</a>
+frontend/src/app/shared/components/footer/footer.component.html:77:          <a routerLink="/carrito" routerLinkActive="is-active">Carrito</a>
+frontend/src/app/shared/components/header/header.component.html:6:        src="/logo.png"
+frontend/src/app/shared/components/header/header.component.html:33:      <a routerLink="/cervezas" routerLinkActive="is-active" (click)="closeMenu()">
+frontend/src/app/shared/components/header/header.component.html:36:      <a routerLink="/cerveceria" routerLinkActive="is-active" (click)="closeMenu()">
+frontend/src/app/shared/components/header/header.component.html:39:      <a routerLink="/contacto" routerLinkActive="is-active" (click)="closeMenu()">
+frontend/src/app/shared/components/header/header.component.html:42:      <a routerLink="/carrito" routerLinkActive="is-active" class="cd-cart-link" (click)="closeMenu()">
+frontend/src/app/shared/components/navbar/navbar.component.html:4:      <img class="cd-brand__logo" src="/logo.png" alt="Logo Cervecería Colmillo Dorado" />
+frontend/src/app/shared/components/navbar/navbar.component.html:15:      <a class="cd-nav__link" routerLink="/catalog" routerLinkActive="is-active">
+frontend/src/app/shared/components/navbar/navbar.component.html:18:      <a class="cd-nav__link" routerLink="/brewery" routerLinkActive="is-active">
+frontend/src/app/shared/components/navbar/navbar.component.html:21:      <a class="cd-nav__link" routerLink="/about" routerLinkActive="is-active">
+frontend/src/app/shared/components/navbar/navbar.component.html:24:      <a class="cd-nav__link" routerLink="/contact" routerLinkActive="is-active">
+frontend/src/app/shared/components/navbar/navbar.component.html:27:      <a class="cd-nav__cart" routerLink="/cart" routerLinkActive="is-active">
+frontend/src/app/shared/components/beer-card/beer-card.component.html:56:      <a [routerLink]="['/cervezas', beer.slug]" class="cd-card-btn cd-card-btn--ghost">
+frontend/src/app/core/services/beer.service.ts:24:    image_url: '/botellaC.jpeg',
+frontend/src/app/core/services/beer.service.ts:45:    image_url: '/chicha.jpeg',
+frontend/src/app/core/services/beer.service.ts:65:    image_url: '/botellaC.jpeg',
+frontend/src/app/core/services/beer.service.ts:75:  private readonly baseUrl = '/api/beers';
+frontend/src/app/core/services/beer.service.ts:89:      rawImg && rawImg !== '/etiqueta.jpeg'
+frontend/src/app/core/services/beer.service.ts:92:          ? '/chicha.jpeg'
+frontend/src/app/core/services/beer.service.ts:93:          : '/botellaC.jpeg';
+frontend/src/app/core/services/cart-simulation.service.ts:18:  private readonly ordersUrl = '/api/simulated-orders';
+frontend/src/app/core/guards/checkout.guard.ts:14:  return router.createUrlTree(['/carrito']);
+frontend/src/app/core/guards/age.guard.ts:14:  return router.createUrlTree(['/acceso-restringido']);
+frontend/src/app/features/cart/cart.component.ts:49:    void this.router.navigate(['/checkout']);
+frontend/src/app/features/cart/cart.component.html:45:        <a routerLink="/cervezas" class="cd-cart__btn cd-cart__btn--primary">
+frontend/src/app/features/cart/cart.component.html:67:                  <a [routerLink]="['/cervezas', item.beer.slug]">{{ item.beer.name }}</a>
+frontend/src/app/features/cart/cart.component.html:146:            <a routerLink="/contacto" class="cd-cart__btn cd-cart__btn--secondary">
+frontend/src/app/features/checkout/checkout.component.html:67:          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar más cervezas</a>
+frontend/src/app/features/checkout/checkout.component.html:171:            <a routerLink="/carrito" class="cd-btn cd-btn--secondary">Volver al carrito</a>
+frontend/src/app/features/age-gate/age-gate.component.html:14:          src="/logo.png"
+frontend/src/app/features/age-gate/age-gate.component.ts:58:    void this.router.navigateByUrl('/acceso-restringido');
+frontend/src/app/features/catalog/beer-detail.component.html:4:      <a routerLink="/cervezas" class="cd-detail__back">← Volver al catálogo</a>
+frontend/src/app/features/catalog/beer-detail.component.html:15:        <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al catálogo</a>
+frontend/src/app/features/catalog/beer-detail.component.html:34:            [src]="item.image_url || '/botellaC.jpeg'"
+frontend/src/app/features/catalog/beer-detail.component.html:139:              <a routerLink="/carrito" class="cd-btn cd-btn--secondary">Ir al carrito</a>
+frontend/src/app/features/home/home.component.html:27:            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar la Colección</a>
+frontend/src/app/features/home/home.component.html:28:            <a routerLink="/cerveceria" class="cd-btn cd-btn--secondary">El Legado</a>
+frontend/src/app/features/home/home.component.html:53:          <a routerLink="/cervezas" class="cd-link-arrow">Ver catálogo completo →</a>
+frontend/src/app/features/home/home.component.html:134:            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar Cervezas</a>
+frontend/src/app/features/home/home.component.html:135:            <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Consultar por Mensaje</a>
+frontend/src/app/features/home/home.component.html:187:          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al Catálogo</a>
+frontend/src/app/features/home/home.component.html:251:          <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Ir a Contacto</a>
+frontend/src/app/features/brewery/brewery.component.html:37:      <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar catálogo</a>
+frontend/src/app/features/brewery/brewery.component.html:38:      <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Contactar por mensaje</a>
+frontend/src/app/features/contact/contact.component.html:82:          <a routerLink="/cervezas" class="cd-contact__inline-link">catálogo artesanal</a>.
+
+3. REFERENCIAS A IMAGENES / VIDEO / LOGO EN frontend/src:
+frontend/src/index.html:8:  <link rel="icon" type="image/png" href="/logo.png">
+frontend/src/index.html:9:  <link rel="apple-touch-icon" href="/logo.png">
+frontend/src/app/shared/components/header/header.component.html:6:        src="/logo.png"
+frontend/src/app/shared/components/header/header.component.html:8:        class="cd-brand__logo"
+frontend/src/app/shared/components/header/header.component.css:143:.cd-brand__logo {
+frontend/src/app/shared/components/navbar/navbar.component.css:28:.cd-brand__logo {
+frontend/src/app/shared/components/navbar/navbar.component.html:4:      <img class="cd-brand__logo" src="/logo.png" alt="Logo Cervecería Colmillo Dorado" />
+frontend/src/app/shared/components/navbar/navbar.component.html:16:        Catálogo
+frontend/src/app/shared/components/beer-card/beer-card.component.html:3:    @if (beer.image_url) {
+frontend/src/app/shared/components/beer-card/beer-card.component.html:5:        [src]="beer.image_url"
+frontend/src/app/shared/components/beer-card/beer-card.component.html:11:        src="botellaC.jpeg"
+frontend/src/app/shared/components/beer-card/beer-card.component.html:13:        class="cd-beer-card__fallback-logo"
+frontend/src/app/shared/components/beer-card/beer-card.component.css:40:.cd-beer-card__fallback-logo {
+frontend/src/app/core/services/beer.service.ts:24:    image_url: '/botellaC.jpeg',
+frontend/src/app/core/services/beer.service.ts:29:    slug: 'chicha-ale-temporada',
+frontend/src/app/core/services/beer.service.ts:45:    image_url: '/chicha.jpeg',
+frontend/src/app/core/services/beer.service.ts:65:    image_url: '/botellaC.jpeg',
+frontend/src/app/core/services/beer.service.ts:83:    const rawImg = typeof raw.image_url === 'string' && raw.image_url.trim() ? raw.image_url : '';
+frontend/src/app/core/services/beer.service.ts:85:      String(raw.slug ?? '').toLowerCase().includes('chicha') ||
+frontend/src/app/core/services/beer.service.ts:86:      String(raw.name ?? '').toLowerCase().includes('chicha');
+frontend/src/app/core/services/beer.service.ts:89:      rawImg && rawImg !== '/etiqueta.jpeg'
+frontend/src/app/core/services/beer.service.ts:92:          ? '/chicha.jpeg'
+frontend/src/app/core/services/beer.service.ts:93:          : '/botellaC.jpeg';
+frontend/src/app/core/services/beer.service.ts:108:      image_url: resolvedImage,
+frontend/src/app/core/models/beer.model.ts:19:  image_url?: string;
+frontend/src/app/features/cart/cart.component.html:36:          src="logo.png"
+frontend/src/app/features/cart/cart.component.html:38:          class="cd-cart__empty-logo"
+frontend/src/app/features/cart/cart.component.html:46:          Explorar catálogo
+frontend/src/app/features/cart/cart.component.html:56:                  [src]="item.beer.image_url || 'botellaC.jpeg'"
+frontend/src/app/features/cart/cart.component.css:103:.cd-cart__empty-logo {
+frontend/src/app/features/cart/cart.component.css:167:.cd-cart-item__fallback-logo {
+frontend/src/app/features/age-gate/age-gate.component.html:14:          src="/logo.png"
+frontend/src/app/features/age-gate/age-gate.component.html:16:          class="cd-age-gate__logo"
+frontend/src/app/features/age-gate/age-gate.component.html:59:          por ahora el catálogo permanece cerrado.
+frontend/src/app/features/age-gate/age-gate.component.css:199:.cd-age-gate__logo {
+frontend/src/app/features/catalog/beer-detail.component.css:68:.cd-detail__logo-free {
+frontend/src/app/features/catalog/catalog.component.html:5:      <h1 id="catalog-heading" class="cd-catalog__title">Catálogo de Cervezas</h1>
+frontend/src/app/features/catalog/catalog.component.html:22:        <p>No fue posible cargar el catálogo de cervezas en este momento.</p>
+frontend/src/app/features/catalog/catalog.component.html:31:          nuestras próximas etiquetas.
+frontend/src/app/features/catalog/beer-detail.component.html:4:      <a routerLink="/cervezas" class="cd-detail__back">← Volver al catálogo</a>
+frontend/src/app/features/catalog/beer-detail.component.html:14:        <p>El estilo solicitado no existe o fue retirado del catálogo actual.</p>
+frontend/src/app/features/catalog/beer-detail.component.html:15:        <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al catálogo</a>
+frontend/src/app/features/catalog/beer-detail.component.html:34:            [src]="item.image_url || '/botellaC.jpeg'"
+frontend/src/app/features/home/home.component.html:4:    <video
+frontend/src/app/features/home/home.component.html:5:      class="cd-hero__video"
+frontend/src/app/features/home/home.component.html:6:      [src]="mediaAssets.fondoVideo"
+frontend/src/app/features/home/home.component.html:12:    ></video>
+frontend/src/app/features/home/home.component.html:34:            [src]="mediaAssets.logo"
+frontend/src/app/features/home/home.component.html:36:            class="cd-hero__logo-free"
+frontend/src/app/features/home/home.component.html:53:          <a routerLink="/cervezas" class="cd-link-arrow">Ver catálogo completo →</a>
+frontend/src/app/features/home/home.component.html:85:    <!-- 3. MISIÓN (gerreroC.jpeg) -->
+frontend/src/app/features/home/home.component.html:94:            [src]="mediaAssets.misionGuerrero"
+frontend/src/app/features/home/home.component.html:116:    <!-- 4. VISIÓN (presentacionC.jpeg) -->
+frontend/src/app/features/home/home.component.html:141:            [src]="mediaAssets.visionPresentacion"
+frontend/src/app/features/home/home.component.html:187:          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al Catálogo</a>
+frontend/src/app/features/home/home.component.ts:20:  readonly mediaAssets = {
+frontend/src/app/features/home/home.component.ts:21:    logo: 'logo.png',
+frontend/src/app/features/home/home.component.ts:22:    botellaCatalogo: 'botellaC.jpeg',
+frontend/src/app/features/home/home.component.ts:23:    chichaTemporada: 'chicha.jpeg',
+frontend/src/app/features/home/home.component.ts:24:    misionGuerrero: 'gerreroC.jpeg',
+frontend/src/app/features/home/home.component.ts:25:    visionPresentacion: 'presentacionC.jpeg',
+frontend/src/app/features/home/home.component.ts:26:    etiqueta: 'etiqueta.jpeg',
+frontend/src/app/features/home/home.component.ts:27:    fondoVideo: 'video-1.mp4',
+frontend/src/app/features/home/home.component.ts:50:    'Llevar la experiencia de Colmillo en casa a momentos cotidianos y de celebración donde cada botella represente distinción, cercanía y orgullo artesanal.',
+frontend/src/app/features/home/home.component.ts:92:        'Compra mínima mayorista de $4,000 MXN (o pedido estándar de 3 a 5 cajas de 24 botellas de 355 ml), con precio mayorista. Atención directa por mensaje.',
+frontend/src/app/features/home/home.component.css:160:.cd-hero__video {
+frontend/src/app/features/home/home.component.css:241:.cd-hero__logo-free {
+frontend/src/app/features/brewery/brewery.component.html:31:          estándar de <strong>3 a 5 cajas de 24 botellas de 355 ml</strong>), con precio mayorista.
+frontend/src/app/features/brewery/brewery.component.html:37:      <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar catálogo</a>
+frontend/src/app/features/contact/contact.component.html:82:          <a routerLink="/cervezas" class="cd-contact__inline-link">catálogo artesanal</a>.
+
+4. CODIGO COMPLETO DE SERVICIOS Y COMPONENTES CLAVE:
+
+----- INICIO: frontend/src/main.ts -----
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/app.component';
+
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
+----- FIN: frontend/src/main.ts -----
+
+----- INICIO: frontend/src/app/app.config.ts -----
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+    provideHttpClient(),
+  ],
+};
+----- FIN: frontend/src/app/app.config.ts -----
+
+----- INICIO: frontend/src/app/core/services/beer.service.ts -----
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, of, catchError, map } from 'rxjs';
+import { Beer, BeerAvailability } from '../models/beer.model';
+
+const FALLBACK_BEERS: Beer[] = [
+  {
+    id: 1,
+    slug: 'colmillo-dorado-ipa',
+    name: 'Colmillo Dorado IPA',
+    style: 'West Coast / American IPA',
+    abv: 6.8,
+    ibu: 62,
+    volume_ml: 355,
+    presentation: 'Botella 355 ml',
+    price_mxn: 85,
+    availability: 'available',
+    status: 'available',
+    short_description: 'Notas cítricas de toronja y pino con amargor firme y final limpio.',
+    description:
+      'Elaborada con maltas Pilsen, trigo y acidulada, lúpulos aromáticos y toque cítrico de toronja. Cerveza mexicana de carácter directo.',
+    tasting_notes: ['Toronja', 'Pino fresco', 'Malteado limpio'],
+    pairing: ['Cortes asados', 'Tacos al pastor', 'Quesos maduros'],
+    image_url: '/botellaC.jpeg',
+    stock: 48,
+  },
+  {
+    id: 2,
+    slug: 'chicha-ale-temporada',
+    name: 'Chicha Ale (Temporada)',
+    style: 'Experimental Beer · Maíz de Jora',
+    abv: 5.8,
+    ibu: null,
+    volume_ml: 355,
+    presentation: 'Botella 355 ml · Temporada',
+    price_mxn: 90,
+    availability: 'available',
+    status: 'available',
+    short_description:
+      'Sin lúpulo ni cebada: base de maíz de jora germinado con fermentación controlada y levadura cervecera.',
+    description:
+      'Edición de temporada que une raíz tradicional y técnica cervecera: elaborada con maíz de jora germinado, sin cebada ni lúpulo como amargor, fermentada de forma controlada con levadura comercial. Encaja en Experimental Beer (o 30A. Spice, Herb, or Vegetable Beer si dominan hierbas o especias aromáticas).',
+    tasting_notes: ['Maíz germinado', 'Toque ancestral', 'Fermentación limpia'],
+    pairing: ['Cocina mexicana especiada', 'Carnes asadas', 'Quesos curados'],
+    image_url: '/chicha.jpeg',
+    stock: 24,
+  },
+  {
+    id: 3,
+    slug: 'obsidiana-stout',
+    name: 'Obsidiana Imperial Stout',
+    style: 'Imperial Stout',
+    abv: 8.4,
+    ibu: 55,
+    volume_ml: 355,
+    presentation: 'Botella 355 ml',
+    price_mxn: 95,
+    availability: 'coming_soon',
+    status: 'coming_soon',
+    short_description: 'Cuerpo denso en negro profundo con cacao tostado, café y caramelo oscuro.',
+    description:
+      'Cerveza oscura de alta densidad con perfil de cacao amargo, grano de café y notas licorosas suaves, pensada para degustar sin prisa.',
+    tasting_notes: ['Cacao oscuro', 'Café espresso', 'Caramelo tostado'],
+    pairing: ['Postres de chocolate', 'Brisket ahumado', 'Queso azul'],
+    image_url: '/botellaC.jpeg',
+    stock: 0,
+  },
+];
+
+@Injectable({
+  providedIn: 'root',
+})
+export class BeerService {
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = '/api/beers';
+
+  private normalizeBeer(raw: Partial<Beer> & Record<string, unknown>): Beer {
+    const availability = (raw.availability ?? raw.status ?? 'available') as BeerAvailability;
+    const presentation =
+      (raw.presentation as string | null | undefined) ??
+      (typeof raw.volume_ml === 'number' ? `Botella ${raw.volume_ml} ml` : 'Botella 355 ml');
+
+    const rawImg = typeof raw.image_url === 'string' && raw.image_url.trim() ? raw.image_url : '';
+    const isChicha =
+      String(raw.slug ?? '').toLowerCase().includes('chicha') ||
+      String(raw.name ?? '').toLowerCase().includes('chicha');
+
+    const resolvedImage =
+      rawImg && rawImg !== '/etiqueta.jpeg'
+        ? rawImg
+        : isChicha
+          ? '/chicha.jpeg'
+          : '/botellaC.jpeg';
+
+    return {
+      ...(raw as Beer),
+      id: raw.id ?? String(raw.slug ?? Math.random()),
+      slug: String(raw.slug ?? ''),
+      name: String(raw.name ?? 'Cerveza Colmillo Dorado'),
+      style: String(raw.style ?? 'Craft Beer'),
+      abv: Number(raw.abv ?? 5.0),
+      ibu: raw.ibu !== undefined && raw.ibu !== null ? Number(raw.ibu) : null,
+      volume_ml: Number(raw.volume_ml ?? 355),
+      presentation,
+      price_mxn: Number(raw.price_mxn ?? 0),
+      availability,
+      status: availability,
+      image_url: resolvedImage,
+    };
+  }
+
+  private filterLocalBeers(
+    beers: Beer[],
+    filters?: {
+      availability?: BeerAvailability;
+      status?: BeerAvailability;
+      style?: string;
+      search?: string;
+    }
+  ): Beer[] {
+    const stateFilter = filters?.availability ?? filters?.status;
+    const styleFilter = filters?.style?.trim().toLowerCase();
+    const searchFilter = filters?.search?.trim().toLowerCase();
+
+    return beers.filter((b) => {
+      if (stateFilter && stateFilter !== ('all' as BeerAvailability)) {
+        const currentState = b.availability ?? b.status;
+        if (currentState !== stateFilter) return false;
+      }
+      if (styleFilter && styleFilter !== 'all') {
+        if (!b.style.toLowerCase().includes(styleFilter)) return false;
+      }
+      if (searchFilter) {
+        const haystack =
+          `${b.name} ${b.style} ${b.short_description ?? ''} ${b.description ?? ''}`.toLowerCase();
+        if (!haystack.includes(searchFilter)) return false;
+      }
+      return true;
+    });
+  }
+
+  getBeers(filters?: {
+    availability?: BeerAvailability;
+    status?: BeerAvailability;
+    style?: string;
+    search?: string;
+  }): Observable<Beer[]> {
+    let params = new HttpParams();
+    const stateFilter = filters?.availability ?? filters?.status;
+
+    if (stateFilter && stateFilter !== ('all' as BeerAvailability)) {
+      params = params.set('status', stateFilter);
+    }
+    if (filters?.style && filters.style.trim() !== '' && filters.style.trim().toLowerCase() !== 'all') {
+      params = params.set('style', filters.style.trim());
+    }
+    if (filters?.search && filters.search.trim() !== '') {
+      params = params.set('search', filters.search.trim());
+    }
+
+    return this.http.get<unknown>(this.baseUrl, { params }).pipe(
+      map((payload) => {
+        const list = Array.isArray(payload)
+          ? payload
+          : Array.isArray((payload as { items?: unknown[] })?.items)
+            ? (payload as { items: unknown[] }).items
+            : Array.isArray((payload as { data?: unknown[] })?.data)
+              ? (payload as { data: unknown[] }).data
+              : [];
+
+        if (list.length === 0) {
+          return this.filterLocalBeers(FALLBACK_BEERS, filters);
+        }
+
+        return list.map((item) =>
+          this.normalizeBeer((item ?? {}) as Partial<Beer> & Record<string, unknown>)
+        );
+      }),
+      catchError(() => of(this.filterLocalBeers(FALLBACK_BEERS, filters)))
+    );
+  }
+
+  getBeerBySlug(slug: string): Observable<Beer> {
+    return this.http
+      .get<Partial<Beer> & Record<string, unknown>>(`${this.baseUrl}/${encodeURIComponent(slug)}`)
+      .pipe(
+        map((item) => this.normalizeBeer(item)),
+        catchError(() => {
+          const found = FALLBACK_BEERS.find((b) => b.slug === slug) ?? FALLBACK_BEERS[0];
+          return of(found);
+        })
+      );
+  }
+}
+----- FIN: frontend/src/app/core/services/beer.service.ts -----
+
+----- INICIO: frontend/src/app/features/home/home.component.ts -----
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Beer } from '../../core/models/beer.model';
+import { BeerService } from '../../core/services/beer.service';
+import { CartService } from '../../core/services/cart.service';
+import { BeerCardComponent } from '../../shared/components/beer-card/beer-card.component';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule, RouterLink, BeerCardComponent],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.css',
+})
+export class HomeComponent implements OnInit {
+  private readonly beerService = inject(BeerService);
+  private readonly cartService = inject(CartService);
+
+  readonly mediaAssets = {
+    logo: 'logo.png',
+    botellaCatalogo: 'botellaC.jpeg',
+    chichaTemporada: 'chicha.jpeg',
+    misionGuerrero: 'gerreroC.jpeg',
+    visionPresentacion: 'presentacionC.jpeg',
+    etiqueta: 'etiqueta.jpeg',
+    fondoVideo: 'video-1.mp4',
+  } as const;
+
+  readonly officialLinks = {
+    whatsapp: 'https://wa.me/525582457051',
+    whatsappDisplay: '+52 55 8245 7051',
+    instagram: 'https://www.instagram.com/colmillo.dorado?igsh=ZmxvbGEyYnc3cTBv',
+    facebook: 'https://www.facebook.com/share/1B5HitmZrV/',
+  } as const;
+
+  readonly featuredBeers = signal<Beer[]>([]);
+  readonly isLoadingBeers = signal(true);
+  readonly loadError = signal(false);
+  readonly recentlyAddedSlug = signal<string | null>(null);
+
+  readonly missionParagraphs = [
+    'Forjar cerveza artesanal mexicana de carácter y precisión desde Tlalnepantla de Baz, sin concesiones al volumen ni a lo ordinario: honramos nuestra herencia y el oficio de quienes no se rinden.',
+    'Inspirados en la casta guerrera de élite y en la presencia de una bestia mística cuya fuerza solo reconocen los dignos, cada lote busca entregar autenticidad, cuerpo y distinción en cada copa.',
+    'Nuestra misión es sostener un estándar que no admite atajos: calidad selecta, identidad firme y respeto absoluto por la materia prima.',
+  ];
+
+  readonly visionParagraphs = [
+    'Consolidar a Colmillo Dorado como referente mexicano de cerveza artesanal y propuestas de temporada con carácter propio —incluida nuestra Chicha Ale de maíz de jora sin cebada ni lúpulo con fermentación controlada— en mesas, barras y hogares exigentes.',
+    'Llevar la experiencia de Colmillo en casa a momentos cotidianos y de celebración donde cada botella represente distinción, cercanía y orgullo artesanal.',
+    'Crecer con disciplina técnica y presencia nacional sin perder nuestra esencia: el precio de ser leyenda.',
+  ];
+
+  readonly brandPillars = [
+    {
+      code: 'I',
+      title: 'Excelencia y Calidad Selecta',
+      description:
+        'Cada lote responde a un estándar técnico riguroso pensado para quienes exigen autenticidad, precisión y carácter en cada copa.',
+    },
+    {
+      code: 'II',
+      title: 'Tradición e Innovación Mexicana',
+      description:
+        'Forjamos carácter desde Tlalnepantla de Baz, Estado de México, uniendo oficio artesanal, raíces mexicanas y fermentación experimental.',
+    },
+    {
+      code: 'III',
+      title: 'Perseverancia y Grandeza',
+      description:
+        'Más que una bebida, representamos el temple y la constancia necesarios para sostener una leyenda.',
+    },
+  ];
+
+  readonly brandExperiences = [
+    {
+      number: 'I',
+      title: 'Ritual en Casa y Mesa',
+      detail:
+        'Cristalería limpia, temperatura justa y corona firme para apreciar el carácter aromático y sensorial de cada estilo.',
+    },
+    {
+      number: 'II',
+      title: 'Temporada y Colección',
+      detail:
+        'Lotes especiales y de temporada —como nuestra Chicha Ale de maíz de jora— pensados para descubrir matices distintos.',
+    },
+    {
+      number: 'III',
+      title: 'Alianzas y Ventas Mayoristas',
+      detail:
+        'Compra mínima mayorista de $4,000 MXN (o pedido estándar de 3 a 5 cajas de 24 botellas de 355 ml), con precio mayorista. Atención directa por mensaje.',
+    },
+  ];
+
+  readonly essenceSeals = [
+    'Orgullosamente México',
+    'Calidad de Exportación',
+    '100% Artesanal',
+  ];
+
+  ngOnInit(): void {
+    this.loadFeaturedBeers();
+  }
+
+  loadFeaturedBeers(): void {
+    this.isLoadingBeers.set(true);
+    this.loadError.set(false);
+
+    this.beerService.getBeers().subscribe({
+      next: (beers) => {
+        this.featuredBeers.set(beers.slice(0, 3));
+        this.isLoadingBeers.set(false);
+      },
+      error: () => {
+        this.loadError.set(true);
+        this.isLoadingBeers.set(false);
+      },
+    });
+  }
+
+  onAddToCart(beer: Beer): void {
+    if (beer.availability !== 'available') return;
+    this.cartService.addItem(beer, 1);
+    this.recentlyAddedSlug.set(beer.slug);
+    setTimeout(() => {
+      if (this.recentlyAddedSlug() === beer.slug) {
+        this.recentlyAddedSlug.set(null);
+      }
+    }, 1800);
+  }
+}
+----- FIN: frontend/src/app/features/home/home.component.ts -----
+
+----- INICIO: frontend/src/app/features/home/home.component.html -----
+<div class="cd-home cd-home--dark">
+  <!-- 1. PANTALLA INICIAL / HERO -->
+  <header class="cd-hero" aria-labelledby="hero-title">
+    <video
+      class="cd-hero__video"
+      [src]="mediaAssets.fondoVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
+    <div class="cd-hero__overlay" aria-hidden="true"></div>
+
+    <div class="cd-container cd-hero__inner">
+      <div class="cd-hero__grid">
+        <div class="cd-hero__copy">
+          <span class="cd-hero__origin">Venerada en cada rincón · Origen Mexicano</span>
+          <h1 id="hero-title" class="cd-hero__title">Colmillo Dorado</h1>
+          <p class="cd-hero__slogan">El precio de ser leyenda.</p>
+          <p class="cd-hero__lead">
+            Cerveza artesanal mexicana forjada con carácter, espuma densa y precisión técnica.
+            Una propuesta concebida para quienes distinguen lo auténtico.
+          </p>
+
+          <div class="cd-hero__actions">
+            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar la Colección</a>
+            <a routerLink="/cerveceria" class="cd-btn cd-btn--secondary">El Legado</a>
+          </div>
+        </div>
+
+        <aside class="cd-hero__brand-mark" aria-label="Identidad de Cervecería Colmillo Dorado">
+          <img
+            [src]="mediaAssets.logo"
+            alt="Emblema de Cervecería Colmillo Dorado"
+            class="cd-hero__logo-free"
+          />
+          <p class="cd-hero__brand-caption"></p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="cd-main">
+    <!-- 2. CERVEZAS DESTACADAS -->
+    <section class="cd-section cd-featured" aria-labelledby="featured-title">
+      <div class="cd-container">
+        <div class="cd-section__head cd-section__head--row">
+          <div>
+            <span class="cd-kicker">La Colección</span>
+            <h2 id="featured-title" class="cd-section-title">Cervezas Destacadas</h2>
+          </div>
+          <a routerLink="/cervezas" class="cd-link-arrow">Ver catálogo completo →</a>
+        </div>
+
+        @if (isLoadingBeers()) {
+          <div class="cd-status-box" role="status" aria-live="polite">
+            Cargando selección de cervezas artesanales...
+          </div>
+        } @else if (loadError()) {
+          <div class="cd-status-box cd-status-box--error" role="alert">
+            <p>No fue posible cargar las cervezas destacadas en este momento.</p>
+            <button type="button" class="cd-btn cd-btn--secondary" (click)="loadFeaturedBeers()">
+              Reintentar
+            </button>
+          </div>
+        } @else if (featuredBeers().length === 0) {
+          <div class="cd-status-box">
+            Pronto publicaremos nuestra selección de cervezas disponibles.
+          </div>
+        } @else {
+          <div class="cd-featured__grid">
+            @for (beer of featuredBeers(); track beer.slug) {
+              <app-beer-card
+                [beer]="beer"
+                [addedFeedback]="recentlyAddedSlug() === beer.slug"
+                (addToCart)="onAddToCart($event)"
+              />
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- 3. MISIÓN (gerreroC.jpeg) -->
+    <section
+      id="mision"
+      class="cd-section cd-philosophy"
+      aria-labelledby="mission-title"
+    >
+      <div class="cd-container cd-philosophy__grid">
+        <div class="cd-philosophy__media">
+          <img
+            [src]="mediaAssets.misionGuerrero"
+            alt="Guerrero y mística de Cervecería Colmillo Dorado"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="cd-philosophy__content">
+          <span class="cd-kicker">Misión · Solo para los dignos</span>
+          <h2 id="mission-title" class="cd-section-title">Nuestra Misión</h2>
+          <p class="cd-section-quote">
+            “Lo último que ven quienes se rinden es el brillo dorado del colmillo.”
+          </p>
+
+          <div class="cd-prose-stack">
+            @for (paragraph of missionParagraphs; track paragraph) {
+              <p class="cd-prose-stack__item">{{ paragraph }}</p>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISIÓN (presentacionC.jpeg) -->
+    <section
+      id="vision"
+      class="cd-section cd-home-ritual"
+      aria-labelledby="vision-title"
+    >
+      <div class="cd-container cd-home-ritual__grid">
+        <div class="cd-home-ritual__content">
+          <span class="cd-kicker">Visión · Colmillo en casa</span>
+          <h2 id="vision-title" class="cd-section-title">Nuestra Visión</h2>
+
+          <div class="cd-prose-stack">
+            @for (paragraph of visionParagraphs; track paragraph) {
+              <p class="cd-prose-stack__item">{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="cd-home-ritual__actions">
+            <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar Cervezas</a>
+            <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Consultar por Mensaje</a>
+          </div>
+        </div>
+
+        <div class="cd-home-ritual__media">
+          <img
+            [src]="mediaAssets.visionPresentacion"
+            alt="Presentación de Cervecería Colmillo Dorado en casa"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PILARES DE LA MARCA -->
+    <section class="cd-section cd-manifesto" aria-labelledby="manifesto-title">
+      <div class="cd-container">
+        <div class="cd-section__head">
+          <span class="cd-kicker">Oficio Cervecero</span>
+          <h2 id="manifesto-title" class="cd-section-title">
+            Fuerza, elegancia y carácter en cada lote
+          </h2>
+          <p class="cd-section-desc">
+            <strong>Cervecería Colmillo Dorado</strong> nace en Tlalnepantla de Baz, Estado de
+            México, para unir precisión técnica, identidad propia y calidad constante.
+          </p>
+        </div>
+
+        <div class="cd-pillars-grid">
+          @for (pillar of brandPillars; track pillar.code) {
+            <article class="cd-pillar-card">
+              <span class="cd-pillar-card__code">{{ pillar.code }}</span>
+              <h3>{{ pillar.title }}</h3>
+              <p>{{ pillar.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIAS -->
+    <section class="cd-section cd-experience" aria-labelledby="experience-title">
+      <div class="cd-container">
+        <div class="cd-section__head cd-section__head--row">
+          <div>
+            <span class="cd-kicker">Presencia y Ritual</span>
+            <h2 id="experience-title" class="cd-section-title">Mesa, temporada y alianza</h2>
+            <p class="cd-section-desc">
+              Pensada para el disfrute consciente, la sobriedad estética y las alianzas
+              comerciales con carácter.
+            </p>
+          </div>
+          <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Ir al Catálogo</a>
+        </div>
+
+        <div class="cd-experience__grid">
+          @for (exp of brandExperiences; track exp.number) {
+            <article class="cd-experience-card">
+              <span class="cd-experience-card__num">{{ exp.number }}</span>
+              <h3>{{ exp.title }}</h3>
+              <p>{{ exp.detail }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NUESTRA ESENCIA + SELLOS -->
+    <section class="cd-section cd-essence" aria-labelledby="essence-title">
+      <div class="cd-container">
+        <div class="cd-essence__box">
+          <div class="cd-essence__copy">
+            <span class="cd-kicker">Nuestra Esencia</span>
+            <h2 id="essence-title" class="cd-section-title">
+              Estándar superior para quienes valoran la distinción
+            </h2>
+            <p class="cd-section-desc">
+              <strong>Colmillo Dorado</strong> es una cervecería artesanal mexicana enfocada en la
+              excelencia y la calidad selecta. Cada estilo refleja un estándar exigente que honra el
+              oficio, el carácter y el esfuerzo: <em>El precio de ser leyenda</em>.
+            </p>
+          </div>
+
+          <ul class="cd-essence__seals" aria-label="Sellos de identidad">
+            @for (seal of essenceSeals; track seal) {
+              <li class="cd-essence__seal">{{ seal }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTO DIRECTO -->
+    <section class="cd-section cd-contact-preview" aria-labelledby="contact-preview-title">
+      <div class="cd-container cd-contact-preview__box">
+        <div>
+          <span class="cd-kicker">Contacto</span>
+          <h2 id="contact-preview-title" class="cd-section-title">
+            Tlalnepantla de Baz, Estado de México
+          </h2>
+          <p class="cd-contact-preview__text">
+            WhatsApp oficial: <strong>{{ officialLinks.whatsappDisplay }}</strong> · Instagram:
+            <strong>&#64;colmillo.dorado</strong>. Pedidos y atención directa por mensaje para
+            clientes, barras y ventas mayoristas.
+          </p>
+        </div>
+
+        <div class="cd-contact-preview__actions">
+          <a
+            [href]="officialLinks.whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cd-btn cd-btn--primary"
+          >
+            Enviar Mensaje por WhatsApp
+          </a>
+          <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Ir a Contacto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+----- FIN: frontend/src/app/features/home/home.component.html -----
+
+----- INICIO: frontend/src/app/features/catalog/catalog.component.ts -----
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Beer } from '../../core/models/beer.model';
+import { BeerService } from '../../core/services/beer.service';
+import { CartService } from '../../core/services/cart.service';
+import { BeerCardComponent } from '../../shared/components/beer-card/beer-card.component';
+
+@Component({
+  selector: 'app-catalog',
+  standalone: true,
+  imports: [CommonModule, RouterLink, BeerCardComponent],
+  templateUrl: './catalog.component.html',
+  styleUrl: './catalog.component.css',
+})
+export class CatalogComponent implements OnInit {
+  private readonly beerService = inject(BeerService);
+  private readonly cartService = inject(CartService);
+
+  readonly beers = signal<Beer[]>([]);
+  readonly isLoading = signal(true);
+  readonly hasError = signal(false);
+  readonly lastAddedSlug = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.loadCatalog();
+  }
+
+  loadCatalog(): void {
+    this.isLoading.set(true);
+    this.hasError.set(false);
+
+    this.beerService.getBeers().subscribe({
+      next: (beers) => {
+        this.beers.set(beers);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.hasError.set(true);
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  handleAddToCart(beer: Beer): void {
+    if (beer.availability !== 'available') return;
+    this.cartService.addItem(beer, 1);
+    this.lastAddedSlug.set(beer.slug);
+    setTimeout(() => {
+      if (this.lastAddedSlug() === beer.slug) {
+        this.lastAddedSlug.set(null);
+      }
+    }, 1800);
+  }
+}
+----- FIN: frontend/src/app/features/catalog/catalog.component.ts -----
+
+----- INICIO: frontend/src/app/features/catalog/catalog.component.html -----
+<section class="cd-catalog" aria-labelledby="catalog-heading">
+  <div class="cd-catalog__container">
+    <header class="cd-catalog__header">
+      <p class="cd-catalog__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+      <h1 id="catalog-heading" class="cd-catalog__title">Catálogo de Cervezas</h1>
+      <p class="cd-catalog__subtitle">
+        Explora nuestra selección artesanal mexicana. Revisa estilo, graduación alcohólica,
+        presentación y disponibilidad antes de consultar su ficha o agregarla a tu pedido.
+      </p>
+      <p class="cd-catalog__notice" role="note">
+        Venta exclusiva para mayores de <strong>18 años</strong> en México. Consumo responsable;
+        evita el exceso.
+      </p>
+    </header>
+
+    @if (isLoading()) {
+      <div class="cd-catalog__state" role="status" aria-live="polite">
+        Preparando nuestra selección de cervezas artesanales...
+      </div>
+    } @else if (hasError()) {
+      <div class="cd-catalog__state cd-catalog__state--error" role="alert">
+        <p>No fue posible cargar el catálogo de cervezas en este momento.</p>
+        <button type="button" class="cd-catalog__retry-btn" (click)="loadCatalog()">
+          Reintentar carga
+        </button>
+      </div>
+    } @else if (beers().length === 0) {
+      <div class="cd-catalog__state">
+        <p>
+          Por el momento no hay cervezas disponibles en este lote. Vuelve pronto para conocer
+          nuestras próximas etiquetas.
+        </p>
+        <a routerLink="/" class="cd-catalog__back-link">Volver a Inicio</a>
+      </div>
+    } @else {
+      <div class="cd-catalog__grid" role="list">
+        @for (beer of beers(); track beer.slug) {
+          <div class="cd-catalog__grid-item" role="listitem">
+            <app-beer-card
+              [beer]="beer"
+              [addedFeedback]="lastAddedSlug() === beer.slug"
+              (addToCart)="handleAddToCart($event)"
+            />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+----- FIN: frontend/src/app/features/catalog/catalog.component.html -----
+
+----- INICIO: frontend/src/app/features/brewery/brewery.component.html -----
+<section class="cd-brewery" aria-labelledby="brewery-heading">
+  <div class="cd-brewery__container">
+    <header class="cd-brewery__header">
+      <p class="cd-brewery__kicker">Identidad y Origen · Tlalnepantla de Baz, Estado de México</p>
+      <h1 id="brewery-heading" class="cd-brewery__title">Cervecería Colmillo Dorado</h1>
+      <p class="cd-brewery__slogan">“El precio de ser leyenda.”</p>
+    </header>
+
+    <div class="cd-brewery__grid">
+      <article class="cd-brewery__card">
+        <h2>Nuestra Esencia</h2>
+        <p>
+          Colmillo Dorado nace en Tlalnepantla de Baz, Estado de México, como una cervecería
+          artesanal mexicana enfocada en la excelencia, la innovación y la calidad selecta.
+        </p>
+        <p>
+          Cada estilo se concibe con carácter propio y estética sobria para consumidores exigentes
+          que buscan experiencias auténticas, tradición y distinción en cada copa.
+        </p>
+      </article>
+
+      <article class="cd-brewery__card">
+        <h2>Estándar de Producción y Mayoristas</h2>
+        <p>
+          Elaboramos nuestros lotes bajo controles sanitarios y de proceso rigurosos para
+          garantizar consistencia sensorial, frescura y estabilidad desde la cocción hasta el
+          envasado, además de propuestas de temporada como Chicha Ale de maíz de jora.
+        </p>
+        <p>
+          Para ventas mayoristas, la compra mínima es de <strong>$4,000 MXN</strong> (o pedido
+          estándar de <strong>3 a 5 cajas de 24 botellas de 355 ml</strong>), con precio mayorista.
+        </p>
+      </article>
+    </div>
+
+    <div class="cd-brewery__cta">
+      <a routerLink="/cervezas" class="cd-btn cd-btn--primary">Explorar catálogo</a>
+      <a routerLink="/contacto" class="cd-btn cd-btn--secondary">Contactar por mensaje</a>
+    </div>
+  </div>
+</section>
+----- FIN: frontend/src/app/features/brewery/brewery.component.html -----
+
+----- INICIO: frontend/src/app/features/contact/contact.component.ts -----
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+@Component({
+  selector: 'app-contact',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.css',
+})
+export class ContactComponent {
+  private readonly http = inject(HttpClient);
+
+  readonly contactInfo = {
+    brand: 'Cervecería Colmillo Dorado',
+    slogan: 'El precio de ser leyenda.',
+    city: 'Tlalnepantla de Baz, Estado de México, México.',
+    address: 'Ciervos Montañistas M.225 L.2243, Lázaro Cárdenas, Tlalnepantla de Baz, Estado de México.',
+    email: 'colmillo.dorado.cerveza@gmail.com',
+    hours: '07:00 – 15:00 hrs',
+    whatsappUrl: 'https://wa.me/525582457051',
+    whatsappDisplay: '+52 55 8245 7051',
+    instagramUrl: 'https://www.instagram.com/colmillo.dorado?igsh=ZmxvbGEyYnc3cTBv',
+    facebookUrl: 'https://www.facebook.com/share/1B5HitmZrV/',
+  } as const;
+
+  name = '';
+  email = '';
+  inquiryType = 'Pedido directo';
+  message = '';
+
+  readonly isSending = signal(false);
+  readonly sentFeedback = signal(false);
+  readonly sendError = signal(false);
+
+  onSubmit(): void {
+    const cleanName = this.name.trim();
+    const cleanContact = this.email.trim();
+    const cleanMsg = this.message.trim();
+
+    if (!cleanName || !cleanMsg || this.isSending()) return;
+
+    this.isSending.set(true);
+    this.sentFeedback.set(false);
+    this.sendError.set(false);
+
+    const endpoint = `https://formsubmit.co/ajax/${this.contactInfo.email}`;
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    });
+
+    const payload = {
+      _subject: `[Colmillo Dorado] ${this.inquiryType} - ${cleanName}`,
+      _template: 'table',
+      _captcha: 'false',
+      Nombre: cleanName,
+      Contacto: cleanContact || 'No especificado',
+      Motivo: this.inquiryType,
+      Mensaje: cleanMsg,
+    };
+
+    this.http.post(endpoint, payload, { headers }).subscribe({
+      next: () => {
+        this.isSending.set(false);
+        this.sentFeedback.set(true);
+        this.name = '';
+        this.email = '';
+        this.inquiryType = 'Pedido directo';
+        this.message = '';
+      },
+      error: () => {
+        this.isSending.set(false);
+        this.sendError.set(true);
+      },
+    });
+  }
+}
+----- FIN: frontend/src/app/features/contact/contact.component.ts -----
+
+----- INICIO: frontend/src/app/features/contact/contact.component.html -----
+<section class="cd-contact" aria-labelledby="contact-heading">
+  <div class="cd-contact__container">
+    <header class="cd-contact__header">
+      <p class="cd-contact__kicker">{{ contactInfo.brand }} · {{ contactInfo.slogan }}</p>
+      <h1 id="contact-heading" class="cd-contact__title">Contacto y Pedidos Directos</h1>
+      <p class="cd-contact__subtitle">
+        Atención directa para pedidos por mensaje, consultas de disponibilidad, eventos y alianzas
+        mayoristas.
+      </p>
+    </header>
+
+    <div class="cd-contact__grid">
+      <article class="cd-contact__card">
+        <h2>Canales Oficiales</h2>
+        <p class="cd-contact__lead">
+          En este momento todos los pedidos se atienden directamente por mensaje para brindarte
+          seguimiento personalizado.
+        </p>
+
+        <ul class="cd-contact__links">
+          <li>
+            <a
+              [href]="contactInfo.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel cd-contact__channel--gold"
+            >
+              <span>WhatsApp Oficial · {{ contactInfo.whatsappDisplay }}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contactInfo.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel"
+            >
+              <span>Instagram · &#64;colmillo.dorado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contactInfo.facebookUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-contact__channel"
+            >
+              <span>Facebook · Cervecería Colmillo Dorado</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <article class="cd-contact__card">
+        <h2>Ubicación y Horarios</h2>
+        <p>{{ contactInfo.city }}</p>
+
+        <dl class="cd-contact__details">
+          <div>
+            <dt>Dirección exacta</dt>
+            <dd>{{ contactInfo.address }}</dd>
+          </div>
+          <div>
+            <dt>Correo electrónico</dt>
+            <dd>
+              <a [href]="'mailto:' + contactInfo.email" class="cd-contact__mail">
+                {{ contactInfo.email }}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Horario de atención</dt>
+            <dd>{{ contactInfo.hours }}</dd>
+          </div>
+        </dl>
+
+        <p class="cd-contact__catalog-note">
+          También puedes armar tu selección en nuestro
+          <a routerLink="/cervezas" class="cd-contact__inline-link">catálogo artesanal</a>.
+        </p>
+      </article>
+    </div>
+
+    <article class="cd-contact__form-card">
+      <h2>Envíanos un Mensaje</h2>
+      <p class="cd-contact__lead">
+        Completa tus datos o escríbenos por WhatsApp y en breve contestaremos tu solicitud.
+      </p>
+
+      @if (sentFeedback()) {
+        <div class="cd-contact__alert" role="status" aria-live="polite">
+          Tu mensaje fue enviado correctamente a <strong>{{ contactInfo.email }}</strong>. En breve
+          nos pondremos en contacto contigo.
+        </div>
+      }
+
+      @if (sendError()) {
+        <div class="cd-contact__alert" role="alert">
+          No fue posible enviar el mensaje en este momento. Por favor escríbenos directamente por
+          <a [href]="contactInfo.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          o al correo <strong>{{ contactInfo.email }}</strong>.
+        </div>
+      }
+
+      <form class="cd-contact__form" (ngSubmit)="onSubmit()">
+        <div class="cd-contact__row">
+          <label class="cd-field">
+            <span>Nombre completo</span>
+            <input
+              type="text"
+              name="name"
+              [(ngModel)]="name"
+              required
+              maxlength="100"
+              placeholder="Tu nombre"
+            />
+          </label>
+
+          <label class="cd-field">
+            <span>Correo o teléfono de contacto</span>
+            <input
+              type="text"
+              name="email"
+              [(ngModel)]="email"
+              required
+              maxlength="120"
+              placeholder="correo@ejemplo.com o 55..."
+            />
+          </label>
+        </div>
+
+        <label class="cd-field">
+          <span>Motivo de contacto</span>
+          <select name="inquiryType" [(ngModel)]="inquiryType">
+            <option value="Pedido directo">Pedido directo</option>
+            <option value="Compra mayorista (mínimo $4,000 MXN)">
+              Compra mayorista (mínimo $4,000 MXN)
+            </option>
+            <option value="Evento o barra">Evento o barra</option>
+            <option value="Consulta general">Consulta general</option>
+          </select>
+        </label>
+
+        <label class="cd-field">
+          <span>Mensaje</span>
+          <textarea
+            name="message"
+            rows="4"
+            [(ngModel)]="message"
+            required
+            maxlength="800"
+            placeholder="Indícanos los estilos y cantidades de tu interés..."
+          ></textarea>
+        </label>
+
+        <div class="cd-contact__form-actions">
+          <button type="submit" class="cd-btn cd-btn--gold" [disabled]="isSending()">
+            @if (isSending()) {
+              Enviando mensaje...
+            } @else {
+              Enviar Mensaje
+            }
+          </button>
+          <a
+            [href]="contactInfo.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cd-btn cd-btn--outline"
+          >
+            Mandar Mensaje por WhatsApp
+          </a>
+        </div>
+      </form>
+    </article>
+  </div>
+</section>
+----- FIN: frontend/src/app/features/contact/contact.component.html -----
+
+----- INICIO: frontend/src/app/features/cart/cart.component.ts -----
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { CartService } from '../../core/services/cart.service';
+import { CartItem } from '../../core/models/cart-order.model';
+
+@Component({
+  selector: 'app-cart',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './cart.component.html',
+  styleUrl: './cart.component.css',
+})
+export class CartComponent {
+  readonly cartService = inject(CartService);
+  private readonly router = inject(Router);
+
+  readonly itemToRemove = signal<CartItem | null>(null);
+
+  onIncrement(item: CartItem): void {
+    this.cartService.incrementQuantity(item.beer.slug);
+  }
+
+  onDecrement(item: CartItem): void {
+    if (item.quantity <= 1) {
+      this.itemToRemove.set(item);
+      return;
+    }
+    this.cartService.decrementQuantity(item.beer.slug);
+  }
+
+  onRemove(item: CartItem): void {
+    this.itemToRemove.set(item);
+  }
+
+  confirmRemove(): void {
+    const target = this.itemToRemove();
+    if (!target) return;
+    this.cartService.removeItem(target.beer.slug);
+    this.itemToRemove.set(null);
+  }
+
+  cancelRemove(): void {
+    this.itemToRemove.set(null);
+  }
+
+  onProceedToCheckout(): void {
+    if (this.cartService.isEmpty()) return;
+    void this.router.navigate(['/checkout']);
+  }
+}
+----- FIN: frontend/src/app/features/cart/cart.component.ts -----
+
+----- INICIO: frontend/src/app/features/cart/cart.component.html -----
+<section class="cd-cart" aria-labelledby="cart-heading">
+  <div class="cd-cart__container">
+    <header class="cd-cart__header">
+      <p class="cd-cart__brand">Cervecería Colmillo Dorado · El precio de ser leyenda.</p>
+      <h1 id="cart-heading" class="cd-cart__title">Tu Selección de Cervezas</h1>
+      <p class="cd-cart__subtitle">
+        Revisa los estilos agregados o ajusta cantidades antes de enviar tu pedido por mensaje
+        directo.
+      </p>
+
+      <div class="cd-cart__sim-banner" role="alert" aria-live="polite">
+        <span class="cd-cart__sim-tag">Aviso de Pedidos</span>
+        <p>
+          Lo sentimos, en este momento solo se pueden hacer pedidos por mensaje. Manda un mensaje
+          por WhatsApp o contacto y en breve contestaremos.
+        </p>
+      </div>
+    </header>
+
+    @if (cartService.feedback(); as feedback) {
+      <div class="cd-cart__feedback" role="status" aria-live="polite">
+        <span>{{ feedback.message }}</span>
+        <button
+          type="button"
+          class="cd-cart__feedback-close"
+          (click)="cartService.clearFeedback()"
+        >
+          Cerrar
+        </button>
+      </div>
+    }
+
+    @if (cartService.isEmpty()) {
+      <div class="cd-cart__empty">
+        <img
+          src="logo.png"
+          alt="Logo de Cervecería Colmillo Dorado"
+          class="cd-cart__empty-logo"
+        />
+        <h2 class="cd-cart__empty-title">Tu carrito aún está vacío</h2>
+        <p class="cd-cart__empty-text">
+          Explora nuestras cervezas artesanales mexicanas y añade tus estilos preferidos para
+          preparar tu solicitud por mensaje.
+        </p>
+        <a routerLink="/cervezas" class="cd-cart__btn cd-cart__btn--primary">
+          Explorar catálogo
+        </a>
+      </div>
+    } @else {
+      <div class="cd-cart__layout">
+        <div class="cd-cart__items" role="list">
+          @for (item of cartService.items(); track item.beer.slug) {
+            <article class="cd-cart-item" role="listitem">
+              <div class="cd-cart-item__media">
+                <img
+                  [src]="item.beer.image_url || 'botellaC.jpeg'"
+                  [alt]="item.beer.name"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="cd-cart-item__info">
+                @if (item.beer.style) {
+                  <span class="cd-cart-item__style">{{ item.beer.style }}</span>
+                }
+                <h2 class="cd-cart-item__name">
+                  <a [routerLink]="['/cervezas', item.beer.slug]">{{ item.beer.name }}</a>
+                </h2>
+                <p class="cd-cart-item__unit-price">
+                  Precio unitario: <strong>${{ item.beer.price_mxn | number: '1.2-2' }} MXN</strong>
+                </p>
+
+                <div class="cd-cart-item__controls">
+                  <div class="cd-qty" role="group" [attr.aria-label]="'Cantidad de ' + item.beer.name">
+                    <button
+                      type="button"
+                      class="cd-qty__btn"
+                      [attr.aria-label]="'Disminuir cantidad de ' + item.beer.name"
+                      (click)="onDecrement(item)"
+                    >
+                      −
+                    </button>
+                    <span class="cd-qty__value" aria-live="polite">{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      class="cd-qty__btn"
+                      [attr.aria-label]="'Aumentar cantidad de ' + item.beer.name"
+                      (click)="onIncrement(item)"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div class="cd-cart-item__line-total">
+                    <span class="cd-cart-item__line-label">Subtotal</span>
+                    <span class="cd-cart-item__line-amount">
+                      ${{ item.subtotal_mxn | number: '1.2-2' }} MXN
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="cd-cart-item__remove"
+                    [attr.aria-label]="'Eliminar ' + item.beer.name + ' del carrito'"
+                    (click)="onRemove(item)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <aside class="cd-cart-summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading" class="cd-cart-summary__title">Resumen del Pedido</h2>
+          <dl class="cd-cart-summary__rows">
+            <div class="cd-cart-summary__row">
+              <dt>Artículos</dt>
+              <dd>{{ cartService.totalUnits() }}</dd>
+            </div>
+            <div class="cd-cart-summary__row">
+              <dt>Subtotal</dt>
+              <dd>${{ cartService.subtotalMxn() | number: '1.2-2' }} MXN</dd>
+            </div>
+            <div class="cd-cart-summary__row cd-cart-summary__row--total">
+              <dt>Total estimado</dt>
+              <dd>${{ cartService.totalMxn() | number: '1.2-2' }} MXN</dd>
+            </div>
+          </dl>
+
+          <p class="cd-cart-summary__notice">
+            Lo sentimos, en este momento solo se pueden hacer pedidos por mensaje. Manda un mensaje
+            y en breve contestaremos.
+          </p>
+
+          <div class="cd-cart-summary__actions">
+            <a
+              href="https://wa.me/525582457051"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cd-cart__btn cd-cart__btn--primary"
+            >
+              Enviar Pedido por WhatsApp
+            </a>
+            <a routerLink="/contacto" class="cd-cart__btn cd-cart__btn--secondary">
+              Enviar Mensaje en Contacto
+            </a>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+
+  @if (itemToRemove(); as pendingItem) {
+    <div
+      class="cd-confirm-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-remove-title"
+    >
+      <div class="cd-confirm-modal">
+        <p class="cd-confirm-modal__kicker">Confirmar acción</p>
+        <h2 id="confirm-remove-title" class="cd-confirm-modal__title">
+          ¿Estás seguro de eliminar?
+        </h2>
+        <p class="cd-confirm-modal__text">
+          Se quitará <strong>{{ pendingItem.beer.name }}</strong> de tu selección del carrito.
+        </p>
+        <div class="cd-confirm-modal__actions">
+          <button
+            type="button"
+            class="cd-cart__btn cd-cart__btn--primary"
+            (click)="confirmRemove()"
+          >
+            Sí, eliminar
+          </button>
+          <button
+            type="button"
+            class="cd-cart__btn cd-cart__btn--secondary"
+            (click)="cancelRemove()"
+          >
+            No, conservar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>
+----- FIN: frontend/src/app/features/cart/cart.component.html -----
+
+----- INICIO: frontend/src/app/shared/components/beer-card/beer-card.component.ts -----
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Beer } from '../../../core/models/beer.model';
+
+@Component({
+  selector: 'app-beer-card',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './beer-card.component.html',
+  styleUrl: './beer-card.component.css',
+})
+export class BeerCardComponent {
+  @Input({ required: true }) beer!: Beer;
+  @Input() addedFeedback = false;
+  @Output() addToCart = new EventEmitter<Beer>();
+
+  get isAvailable(): boolean {
+    const state = this.beer.availability ?? this.beer.status;
+    return state === 'available';
+  }
+
+  get availabilityText(): string {
+    const state = this.beer.availability ?? this.beer.status;
+    switch (state) {
+      case 'available':
+        return 'Disponible';
+      case 'coming_soon':
+        return 'Próximamente';
+      case 'out_of_stock':
+        return 'Agotado';
+      default:
+        return 'Disponible';
+    }
+  }
+
+  get displayName(): string {
+    return this.beer.name || 'Cerveza Colmillo Dorado';
+  }
+
+  get displayStyle(): string {
+    return this.beer.style || 'Cerveza Artesanal';
+  }
+
+  get displayAbv(): string {
+    return `${this.beer.abv}% ABV`;
+  }
+
+  get displayPresentation(): string {
+    if (this.beer.presentation?.trim()) {
+      return this.beer.presentation.trim();
+    }
+    if (typeof this.beer.volume_ml === 'number' && this.beer.volume_ml > 0) {
+      return `${this.beer.volume_ml} ml`;
+    }
+    return '355 ml';
+  }
+
+  get displayDescription(): string {
+    return this.beer.short_description || this.beer.description || '';
+  }
+
+  onAddClick(): void {
+    if (!this.isAvailable) return;
+    this.addToCart.emit(this.beer);
+  }
+}
+----- FIN: frontend/src/app/shared/components/beer-card/beer-card.component.ts -----
+
+----- INICIO: frontend/src/app/shared/components/beer-card/beer-card.component.html -----
+<article class="cd-beer-card" [class.cd-beer-card--unavailable]="!isAvailable">
+  <div class="cd-beer-card__media">
+    @if (beer.image_url) {
+      <img
+        [src]="beer.image_url"
+        [alt]="displayName + ' - Cervecería Colmillo Dorado'"
+        loading="lazy"
+      />
+    } @else {
+      <img
+        src="botellaC.jpeg"
+        alt="Botella de Cervecería Colmillo Dorado - El precio de ser leyenda."
+        class="cd-beer-card__fallback-logo"
+        loading="lazy"
+      />
+    }
+  </div>
+
+  <div class="cd-beer-card__body">
+    <p class="cd-beer-card__brand">Cervecería Colmillo Dorado</p>
+
+    <div class="cd-beer-card__header">
+      <div>
+        <span class="cd-card__style">{{ displayStyle }}</span>
+        <h3 class="cd-card__title">{{ displayName }}</h3>
+      </div>
+      <span
+        class="cd-beer-card__badge"
+        [class.cd-beer-card__badge--available]="isAvailable"
+      >
+        {{ availabilityText }}
+      </span>
+    </div>
+
+    <p class="cd-card__description">{{ displayDescription }}</p>
+
+    <dl class="cd-beer-card__specs">
+      <div>
+        <dt>Graduación alcohólica</dt>
+        <dd>{{ displayAbv }}</dd>
+      </div>
+      <div>
+        <dt>Presentación</dt>
+        <dd>{{ displayPresentation }}</dd>
+      </div>
+    </dl>
+
+    <div class="cd-beer-card__price-row">
+      <span class="cd-beer-card__price-label">Precio</span>
+      <strong class="cd-beer-card__price">
+        ${{ beer.price_mxn | number: '1.2-2' }} <span>MXN</span>
+      </strong>
+    </div>
+
+    <div class="cd-beer-card__actions">
+      <a [routerLink]="['/cervezas', beer.slug]" class="cd-card-btn cd-card-btn--ghost">
+        Ver detalles
+      </a>
+
+      <button
+        type="button"
+        class="cd-card-btn cd-card-btn--gold"
+        [disabled]="!isAvailable"
+        [attr.aria-disabled]="!isAvailable"
+        (click)="onAddClick()"
+      >
+        @if (addedFeedback) {
+          Agregado ✓
+        } @else if (isAvailable) {
+          Agregar al carrito
+        } @else {
+          No disponible
+        }
+      </button>
+    </div>
+  </div>
+</article>
+----- FIN: frontend/src/app/shared/components/beer-card/beer-card.component.html -----
+
+----- INICIO: frontend/src/app/shared/components/footer/footer.component.html -----
+<!-- frontend/src/app/shared/components/footer/footer.component.html -->
+<footer class="cd-footer" aria-labelledby="cd-footer-brand">
+  <div class="cd-footer__inner">
+    <div class="cd-footer__col cd-footer__col--brand">
+      <p id="cd-footer-brand" class="cd-footer__brand">Cervecería Colmillo Dorado</p>
+      <p class="cd-footer__slogan">El precio de ser leyenda.</p>
+      <p class="cd-footer__essence">
+        Cervecería artesanal mexicana enfocada en la excelencia y la calidad selecta. Cada lote
+        refleja carácter, oficio y distinción para quienes valoran lo auténtico.
+      </p>
+      <address class="cd-footer__meta">
+        Tlalnepantla de Baz, Estado de México, México.
+      </address>
+
+      <div class="cd-footer__seals" aria-label="Distintivos de calidad">
+        @for (seal of essenceSeals; track seal) {
+          <span class="cd-footer__seal-item">{{ seal }}</span>
+        }
+      </div>
+
+      <div class="cd-footer__socials" aria-label="Redes sociales de Cervecería Colmillo Dorado">
+        <a
+          class="cd-footer__social-link"
+          href="https://wa.me/525582457051"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          WhatsApp
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cd-footer__social-link"
+          href="https://www.instagram.com/colmillo.dorado?igsh=ZmxvbGEyYnc3cTBv"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          Instagram
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cd-footer__social-link"
+          href="https://www.facebook.com/share/1B5HitmZrV/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook de Cervecería Colmillo Dorado (abre en una pestaña nueva)"
+        >
+          Facebook
+          <span class="cd-footer__ext-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="cd-footer__col cd-footer__nav" aria-label="Enlaces del pie de página">
+      <p class="cd-footer__heading">Explorar</p>
+      <ul class="cd-footer__nav-list">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a routerLink="/cervezas" routerLinkActive="is-active">Cervezas</a>
+        </li>
+        <li>
+          <a routerLink="/cerveceria" routerLinkActive="is-active">La Cervecería</a>
+        </li>
+        <li>
+          <a routerLink="/contacto" routerLinkActive="is-active">Contacto</a>
+        </li>
+        <li>
+          <a routerLink="/carrito" routerLinkActive="is-active">Carrito</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="cd-footer__col cd-footer__legal">
+      <p class="cd-footer__heading">Consumo responsable</p>
+      <div class="cd-footer__notice">
+        <p>
+          <strong>Prohibida su venta a menores de edad (+18):</strong> No compartir con menores de
+          edad. El abuso en el consumo de este producto es nocivo para la salud. Evita el exceso.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cd-footer__bottom">
+    <p class="cd-footer__copyright">
+      © {{ currentYear }} Cervecería Colmillo Dorado. Todos los derechos reservados.
+    </p>
+    <span class="cd-footer__badge">+18 · Evita el exceso</span>
+  </div>
+</footer>
+----- FIN: frontend/src/app/shared/components/footer/footer.component.html -----

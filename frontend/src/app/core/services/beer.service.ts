@@ -21,7 +21,7 @@ const FALLBACK_BEERS: Beer[] = [
       'Elaborada con maltas Pilsen, trigo y acidulada, lúpulos aromáticos y toque cítrico de toronja. Cerveza mexicana de carácter directo.',
     tasting_notes: ['Toronja', 'Pino fresco', 'Malteado limpio'],
     pairing: ['Cortes asados', 'Tacos al pastor', 'Quesos maduros'],
-    image_url: '/botellaC.jpeg',
+    image_url: 'botellaC.jpeg',
     stock: 48,
   },
   {
@@ -42,7 +42,7 @@ const FALLBACK_BEERS: Beer[] = [
       'Edición de temporada que une raíz tradicional y técnica cervecera: elaborada con maíz de jora germinado, sin cebada ni lúpulo como amargor, fermentada de forma controlada con levadura comercial. Encaja en Experimental Beer (o 30A. Spice, Herb, or Vegetable Beer si dominan hierbas o especias aromáticas).',
     tasting_notes: ['Maíz germinado', 'Toque ancestral', 'Fermentación limpia'],
     pairing: ['Cocina mexicana especiada', 'Carnes asadas', 'Quesos curados'],
-    image_url: '/chicha.jpeg',
+    image_url: 'chicha.jpeg',
     stock: 24,
   },
   {
@@ -62,7 +62,7 @@ const FALLBACK_BEERS: Beer[] = [
       'Cerveza oscura de alta densidad con perfil de cacao amargo, grano de café y notas licorosas suaves, pensada para degustar sin prisa.',
     tasting_notes: ['Cacao oscuro', 'Café espresso', 'Caramelo tostado'],
     pairing: ['Postres de chocolate', 'Brisket ahumado', 'Queso azul'],
-    image_url: '/botellaC.jpeg',
+    image_url: 'botellaC.jpeg',
     stock: 0,
   },
 ];
@@ -86,11 +86,11 @@ export class BeerService {
       String(raw.name ?? '').toLowerCase().includes('chicha');
 
     const resolvedImage =
-      rawImg && rawImg !== '/etiqueta.jpeg'
+      rawImg && rawImg !== 'etiqueta.jpeg'
         ? rawImg
         : isChicha
-          ? '/chicha.jpeg'
-          : '/botellaC.jpeg';
+          ? 'chicha.jpeg'
+          : 'botellaC.jpeg';
 
     return {
       ...(raw as Beer),
